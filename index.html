@@ -1,0 +1,4262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reforço Escolar da Tia Joseth - Ensino especializado do 1º ao 9º ano com carinho, dedicação e resultados reais." />
+  <meta name="keywords" content="reforço escolar, tia joseth, aulas particulares, 1º ao 9º ano, matemática, português, reforço infantil" />
+  <meta property="og:title" content="Reforço Escolar da Tia Joseth" />
+  <meta property="og:description" content="Seu filho merece aprender de verdade! Reforço escolar especializado com carinho e resultados reais." />
+  <title>Reforço Escolar da Tia Joseth | Seu filho merece aprender de verdade!</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===================================
+       CSS VARIABLES & RESET
+    =================================== */
+    :root {
+      --blue-dark:   #1a3a6b;
+      --blue:        #2563eb;
+      --blue-light:  #3b82f6;
+      --blue-pale:   #dbeafe;
+      --yellow:      #fbbf24;
+      --yellow-dark: #d97706;
+      --yellow-light:#fef3c7;
+      --green:       #10b981;
+      --green-light: #d1fae5;
+      --green-dark:  #065f46;
+      --white:       #ffffff;
+      --off-white:   #f8fafc;
+      --gray-100:    #f1f5f9;
+      --gray-200:    #e2e8f0;
+      --gray-400:    #94a3b8;
+      --gray-600:    #475569;
+      --gray-800:    #1e293b;
+      --red:         #ef4444;
+      --purple:      #8b5cf6;
+      --orange:      #f97316;
+      --pink:        #ec4899;
+      --teal:        #14b8a6;
+
+      --font-head: 'Fredoka One', cursive;
+      --font-sub:  'Baloo 2', cursive;
+      --font-body: 'Nunito', sans-serif;
+
+      --shadow-sm:  0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:  0 4px 20px rgba(0,0,0,.12);
+      --shadow-lg:  0 8px 40px rgba(0,0,0,.15);
+      --shadow-xl:  0 16px 60px rgba(0,0,0,.20);
+
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  24px;
+      --radius-xl:  36px;
+      --radius-pill:9999px;
+
+      --transition: .3s ease;
+    }
+
+    /* DARK MODE */
+    [data-theme="dark"] {
+      --white:      #111827;
+      --off-white:  #1f2937;
+      --gray-100:   #374151;
+      --gray-200:   #4b5563;
+      --gray-600:   #d1d5db;
+      --gray-800:   #f9fafb;
+      --blue-pale:  #1e3a5f;
+      --yellow-light:#451a03;
+      --green-light: #022c22;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--gray-800);
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+
+    /* ===================================
+       LOADING SCREEN
+    =================================== */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 50%, var(--blue-light) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity .6s, visibility .6s;
+    }
+    #loading-screen.hidden { opacity:0; visibility:hidden; }
+    .loading-logo {
+      font-family: var(--font-head);
+      font-size: 2.5rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+      animation: pulse 10.5s infinite;
+    }
+    .loading-tagline {
+      font-family: var(--font-sub);
+      color: var(--yellow);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .loading-bar-wrap {
+      width: 220px;
+      height: 6px;
+      background: rgba(255,255,255,.2);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .loading-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      border-radius: var(--radius-pill);
+      animation: loadBar 2s ease forwards;
+    }
+    .loading-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .loading-icons span {
+      font-size: 1.8rem;
+      animation: bounce 1s infinite;
+    }
+    .loading-icons span:nth-child(2) { animation-delay:.15s; }
+    .loading-icons span:nth-child(3) { animation-delay:.3s; }
+    .loading-icons span:nth-child(4) { animation-delay:.45s; }
+
+    @keyframes loadBar { to { width:100%; } }
+    @keyframes bounce {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%,100% { transform:scale(1); }
+      50%      { transform:scale(1.05); }
+    }
+
+    /* ===================================
+       NAVBAR
+    =================================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--blue-pale);
+      transition: all .3s;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] #navbar {
+      background: rgba(17,24,39,.95);
+      border-bottom-color: #374151;
+    }
+    #navbar.scrolled { box-shadow: var(--shadow-md); }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(37,99,235,.4);
+    }
+    .nav-logo-text {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      color: var(--blue-dark);
+      line-height: 1.1;
+    }
+    [data-theme="dark"] .nav-logo-text { color: var(--white); }
+    .nav-logo-text span { color: var(--yellow-dark); }
+
+    .nav-links {
+      display: flex;
+      gap: .2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block;
+      padding: .4rem .7rem;
+      font-family: var(--font-sub);
+      font-weight: 600;
+      font-size: .82rem;
+      color: var(--gray-600);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      background: var(--blue-pale);
+      color: var(--blue);
+    }
+    [data-theme="dark"] .nav-links a { color: var(--gray-400); }
+    [data-theme="dark"] .nav-links a:hover { background: #1e3a5f; color: var(--blue-light); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .btn-whatsapp-nav {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--green);
+      color: var(--white);
+      padding: .5rem 1rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 4px 12px rgba(16,185,129,.3);
+    }
+    .btn-whatsapp-nav:hover { background: var(--green-dark); transform:translateY(-2px); }
+    .dark-toggle {
+      width: 36px; height: 36px;
+      background: var(--gray-100);
+      border: none;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      color: var(--gray-600);
+    }
+    .dark-toggle:hover { background: var(--blue-pale); color: var(--blue); }
+    [data-theme="dark"] .dark-toggle { background: #374151; color: var(--yellow); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: .3rem;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2.5px;
+      background: var(--blue-dark);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    [data-theme="dark"] .hamburger span { background: var(--white); }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: var(--white);
+      border-top: 2px solid var(--blue-pale);
+      padding: 1rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      flex-direction: column;
+      gap: .3rem;
+    }
+    [data-theme="dark"] .mobile-nav { background: #1f2937; border-top-color: #374151; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .75rem 1rem;
+      font-family: var(--font-sub);
+      font-weight: 600;
+      color: var(--gray-800);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: all .2s;
+    }
+    [data-theme="dark"] .mobile-nav a { color: var(--gray-200); }
+    .mobile-nav a:hover { background: var(--blue-pale); color: var(--blue); }
+    .mobile-nav-whatsapp {
+      background: var(--green) !important;
+      color: var(--white) !important;
+      justify-content: center;
+      margin-top: .5rem;
+      border-radius: var(--radius-pill) !important;
+    }
+
+    /* ===================================
+       URGENCY BAR
+    =================================== */
+    .urgency-bar {
+      background: linear-gradient(90deg, var(--red), #dc2626, var(--orange));
+      color: var(--white);
+      text-align: center;
+      padding: .6rem 1rem;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .9rem;
+      position: relative;
+      z-index: 999;
+      margin-top: 70px;
+      animation: shimmer 3s infinite;
+    }
+    .urgency-bar .blink {
+      animation: blink 1s infinite;
+    }
+    @keyframes shimmer {
+      0%,100% { opacity:1; }
+      50% { opacity:.9; }
+    }
+    @keyframes blink {
+      0%,100% { opacity:1; }
+      50% { opacity:0.5; }
+    }
+
+    /* ===================================
+       HERO SECTION
+    =================================== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg,
+        var(--blue-dark) 0%,
+        #1e40af 35%,
+        var(--blue) 65%,
+        #0891b2 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 5rem 0 3rem;
+    }
+    .hero-bg-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .08;
+    }
+    .hero-shape-1 {
+      width: 600px; height: 600px;
+      background: var(--yellow);
+      top: -200px; right: -150px;
+    }
+    .hero-shape-2 {
+      width: 400px; height: 400px;
+      background: var(--green);
+      bottom: -100px; left: -100px;
+    }
+    .hero-shape-3 {
+      width: 200px; height: 200px;
+      background: var(--white);
+      top: 40%; left: 30%;
+    }
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .floating-emoji {
+      position: absolute;
+      font-size: 2rem;
+      opacity: .25;
+      animation: floatEmoji 6s ease-in-out infinite;
+    }
+    .floating-emoji:nth-child(1)  { top:10%; left:5%;  animation-delay:0s; }
+    .floating-emoji:nth-child(2)  { top:20%; right:8%; animation-delay:.8s; font-size:1.6rem; }
+    .floating-emoji:nth-child(3)  { bottom:25%; left:10%; animation-delay:1.6s; font-size:1.4rem; }
+    .floating-emoji:nth-child(4)  { bottom:15%; right:5%; animation-delay:2.4s; font-size:2.2rem; }
+    .floating-emoji:nth-child(5)  { top:50%; left:3%;  animation-delay:3.2s; font-size:1.2rem; }
+    .floating-emoji:nth-child(6)  { top:60%; right:3%; animation-delay:4s; font-size:1.8rem; }
+    @keyframes floatEmoji {
+      0%,100% { transform:translateY(0) rotate(0deg); }
+      50%      { transform:translateY(-20px) rotate(10deg); }
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(251,191,36,.15);
+      border: 1px solid rgba(251,191,36,.4);
+      color: var(--yellow);
+      padding: .4rem 1rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .85rem;
+      margin-bottom: 1.2rem;
+      animation: fadeInDown .6s ease;
+    }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      animation: fadeInUp .7s ease;
+    }
+    .hero-title .highlight {
+      color: var(--yellow);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: underlineIn 1s ease .7s forwards;
+    }
+    @keyframes underlineIn { to { transform:scaleX(1); } }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-family: var(--font-sub);
+      animation: fadeInUp .8s ease .1s both;
+    }
+    .hero-stats-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      animation: fadeInUp .9s ease .2s both;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: .75rem;
+      color: rgba(255,255,255,.7);
+      font-family: var(--font-sub);
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      animation: fadeInUp 1s ease .3s both;
+    }
+    .btn-hero-primary {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--yellow);
+      color: var(--blue-dark);
+      padding: .85rem 1.6rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 6px 20px rgba(251,191,36,.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-hero-primary::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(255,255,255,.2);
+      transform:translateX(-100%);
+      transition:.3s;
+    }
+    .btn-hero-primary:hover::before { transform:translateX(0); }
+    .btn-hero-primary:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(251,191,36,.5); }
+    .btn-hero-wpp {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--green);
+      color: var(--white);
+      padding: .85rem 1.6rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 6px 20px rgba(16,185,129,.35);
+    }
+    .btn-hero-wpp:hover { background:#059669; transform:translateY(-3px); }
+    .btn-hero-outline {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: transparent;
+      border: 2px solid rgba(255,255,255,.5);
+      color: var(--white);
+      padding: .85rem 1.4rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .btn-hero-outline:hover { background:rgba(255,255,255,.1); border-color:var(--white); transform:translateY(-2px); }
+
+    /* Hero Visual Side */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      animation: fadeInRight .8s ease .2s both;
+    }
+    .hero-illustration {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255,255,255,.08);
+      border: 2px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      position: relative;
+    }
+    .hero-illustration-emoji {
+      font-size: 7rem;
+      display: block;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.3));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-12px); }
+    }
+    .hero-illustration-title {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+    .hero-illustration-sub {
+      font-size: .9rem;
+      color: rgba(255,255,255,.7);
+      font-family: var(--font-sub);
+    }
+    .hero-trust-badges {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero-trust-badge {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius-md);
+      padding: .6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .82rem;
+      color: var(--white);
+      backdrop-filter: blur(6px);
+    }
+    .hero-trust-badge i { color: var(--yellow); }
+
+    /* Stars rating in hero */
+    .hero-rating {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius-pill);
+      padding: .5rem 1rem;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--white);
+    }
+    .hero-rating .stars { color: var(--yellow); }
+
+    @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeInUp   { from { opacity:0; transform:translateY(30px); }  to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeInRight{ from { opacity:0; transform:translateX(30px); }  to { opacity:1; transform:translateX(0); } }
+
+    /* ===================================
+       SECTION UTILITIES
+    =================================== */
+    .section-pad { padding: 5rem 0; }
+    .section-pad-sm { padding: 3.5rem 0; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--blue-pale);
+      color: var(--blue);
+      padding: .4rem 1rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .85rem;
+      margin-bottom: 1rem;
+    }
+    [data-theme="dark"] .section-label { background: #1e3a5f; color: var(--blue-light); }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--blue-dark);
+      line-height: 1.15;
+      margin-bottom: .8rem;
+    }
+    [data-theme="dark"] .section-title { color: var(--gray-100); }
+    .section-title span { color: var(--yellow-dark); }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ===================================
+       SECTION: SOBRE A TIA JOSETH
+    =================================== */
+    #sobre { background: var(--off-white); }
+    [data-theme="dark"] #sobre { background: var(--off-white); }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .sobre-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .sobre-avatar-wrap {
+      position: relative;
+      z-index: 2;
+    }
+    .sobre-avatar {
+      width: 300px; height: 300px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      box-shadow: var(--shadow-xl);
+      animation: morphBlob 6s ease-in-out infinite;
+      position: relative;
+    }
+    @keyframes morphBlob {
+      0%,100% { border-radius:40% 60% 60% 40% / 40% 40% 60% 60%; }
+      25%      { border-radius:60% 40% 40% 60% / 60% 60% 40% 40%; }
+      50%      { border-radius:50% 50% 50% 50%; }
+      75%      { border-radius:40% 60% 60% 40% / 60% 40% 40% 60%; }
+    }
+    .sobre-avatar-badge {
+      position: absolute;
+      bottom: -10px; right: -20px;
+      background: var(--yellow);
+      color: var(--blue-dark);
+      padding: .7rem 1rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: .85rem;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .sobre-bg-circle {
+      position: absolute;
+      width: 340px; height: 340px;
+      background: var(--blue-pale);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+    [data-theme="dark"] .sobre-bg-circle { background: #1e3a5f; }
+    .sobre-exp-card {
+      position: absolute;
+      top: 10px; left: -30px;
+      background: var(--green);
+      color: var(--white);
+      padding: .6rem .9rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .82rem;
+      box-shadow: var(--shadow-md);
+      z-index: 3;
+    }
+    .sobre-content { }
+    .sobre-desc {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .sobre-quote {
+      background: linear-gradient(135deg, var(--blue-pale), var(--yellow-light));
+      border-left: 4px solid var(--blue);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1rem 1.4rem;
+      font-family: var(--font-sub);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--blue-dark);
+      margin-bottom: 2rem;
+    }
+    [data-theme="dark"] .sobre-quote { background: linear-gradient(135deg, #1e3a5f, #451a03); color: var(--gray-200); }
+    .sobre-qualities {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+    }
+    .quality-card {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: .8rem 1rem;
+      transition: all .3s;
+      cursor: default;
+    }
+    [data-theme="dark"] .quality-card { background: #374151; border-color: #4b5563; }
+    .quality-card:hover { border-color: var(--blue-light); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+    .quality-icon {
+      font-size: 1.5rem;
+      width: 40px; height: 40px;
+      background: var(--blue-pale);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .quality-icon { background: #1e3a5f; }
+    .quality-text {
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .88rem;
+      color: var(--gray-800);
+    }
+    [data-theme="dark"] .quality-text { color: var(--gray-200); }
+
+    /* ===================================
+       MARKETING: STATS COUNTER
+    =================================== */
+    #stats {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      padding: 3.5rem 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .stat-card {
+      text-align: center;
+      color: var(--white);
+    }
+    .stat-icon {
+      font-size: 2.5rem;
+      margin-bottom: .8rem;
+      display: block;
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 3rem;
+      color: var(--yellow);
+      display: block;
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    .stat-label {
+      font-family: var(--font-sub);
+      font-weight: 600;
+      font-size: .95rem;
+      color: rgba(255,255,255,.8);
+    }
+    .stat-divider {
+      width: 1px;
+      background: rgba(255,255,255,.15);
+      align-self: stretch;
+    }
+
+    /* ===================================
+       SECTION: SÉRIES (1º ao 9º ano)
+    =================================== */
+    #series { background: var(--white); }
+    [data-theme="dark"] #series { background: var(--white); }
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    .serie-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-lg);
+      padding: 1.6rem 1rem;
+      text-align: center;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      background: var(--white);
+      border: 2.5px solid transparent;
+    }
+    .serie-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .1;
+      border-radius: inherit;
+      transition: opacity .3s;
+    }
+    .serie-btn:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .serie-btn:hover::before { opacity: .18; }
+    .serie-btn:hover .serie-glow { opacity: .6; }
+    .serie-glow {
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      opacity: 0;
+      filter: blur(12px);
+      transition: opacity .4s;
+      z-index: -1;
+    }
+    .serie-emoji { font-size: 2.8rem; display: block; margin-bottom: .6rem; }
+    .serie-name {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+    .serie-tagline {
+      font-family: var(--font-sub);
+      font-size: .82rem;
+      font-weight: 600;
+      opacity: .75;
+    }
+    /* Individual serie colors */
+    .serie-1  { --sc:#ef4444; background:linear-gradient(135deg,#fff5f5,#fee2e2); border-color:#fca5a5; color:#7f1d1d; }
+    .serie-1 .serie-glow { background:var(--red); }
+    .serie-2  { --sc:#f97316; background:linear-gradient(135deg,#fff7ed,#fed7aa); border-color:#fdba74; color:#7c2d12; }
+    .serie-2 .serie-glow { background:var(--orange); }
+    .serie-3  { --sc:#eab308; background:linear-gradient(135deg,#fefce8,#fef08a); border-color:#fde047; color:#713f12; }
+    .serie-3 .serie-glow { background:#eab308; }
+    .serie-4  { --sc:#22c55e; background:linear-gradient(135deg,#f0fdf4,#bbf7d0); border-color:#86efac; color:#14532d; }
+    .serie-4 .serie-glow { background:#22c55e; }
+    .serie-5  { --sc:#14b8a6; background:linear-gradient(135deg,#f0fdfa,#99f6e4); border-color:#5eead4; color:#134e4a; }
+    .serie-5 .serie-glow { background:var(--teal); }
+    .serie-6  { --sc:#3b82f6; background:linear-gradient(135deg,#eff6ff,#bfdbfe); border-color:#93c5fd; color:#1e3a8a; }
+    .serie-6 .serie-glow { background:var(--blue); }
+    .serie-7  { --sc:#8b5cf6; background:linear-gradient(135deg,#f5f3ff,#ddd6fe); border-color:#c4b5fd; color:#4c1d95; }
+    .serie-7 .serie-glow { background:var(--purple); }
+    .serie-8  { --sc:#ec4899; background:linear-gradient(135deg,#fdf2f8,#fbcfe8); border-color:#f9a8d4; color:#831843; }
+    .serie-8 .serie-glow { background:var(--pink); }
+    .serie-9  { --sc:#6366f1; background:linear-gradient(135deg,#eef2ff,#c7d2fe); border-color:#a5b4fc; color:#312e81; }
+    .serie-9 .serie-glow { background:#6366f1; }
+
+    /* Modal for series */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(4px);
+      z-index: 5000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+      animation: modalIn .3s ease;
+    }
+    [data-theme="dark"] .modal-box { background: #1f2937; }
+    @keyframes modalIn {
+      from { opacity:0; transform:scale(.9) translateY(20px); }
+      to   { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .modal-header {
+      padding: 2rem 2rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1.5px solid var(--gray-200);
+    }
+    [data-theme="dark"] .modal-header { border-bottom-color: #374151; }
+    .modal-header-icon { font-size: 3rem; }
+    .modal-header-title {
+      font-family: var(--font-head);
+      font-size: 1.7rem;
+      color: var(--blue-dark);
+    }
+    [data-theme="dark"] .modal-header-title { color: var(--gray-100); }
+    .modal-header-sub {
+      font-family: var(--font-sub);
+      font-size: .9rem;
+      color: var(--gray-600);
+    }
+    .modal-close {
+      margin-left: auto;
+      background: var(--gray-100);
+      border: none;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-600);
+      flex-shrink: 0;
+      transition: all .2s;
+    }
+    .modal-close:hover { background: var(--red); color: var(--white); }
+    .modal-body { padding: 1.5rem 2rem 2rem; }
+    .modal-section-title {
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--blue);
+      margin-bottom: .8rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    [data-theme="dark"] .modal-section-title { color: var(--blue-light); }
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1.5rem;
+    }
+    .modal-tag {
+      background: var(--blue-pale);
+      color: var(--blue);
+      padding: .3rem .7rem;
+      border-radius: var(--radius-pill);
+      font-size: .82rem;
+      font-family: var(--font-sub);
+      font-weight: 600;
+    }
+    [data-theme="dark"] .modal-tag { background: #1e3a5f; color: var(--blue-light); }
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-bottom: 1.5rem;
+    }
+    .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .95rem;
+      color: var(--gray-600);
+      font-family: var(--font-sub);
+      line-height: 1.5;
+    }
+    .modal-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .modal-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      background: var(--green);
+      color: var(--white);
+      padding: .9rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .2s;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+    .modal-cta:hover { background: #059669; transform:translateY(-2px); }
+
+    /* ===================================
+       SECTION: DISCIPLINAS
+    =================================== */
+    #disciplinas { background: var(--off-white); }
+    .disciplinas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    .disc-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      border: 2px solid var(--gray-200);
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .disc-card { background: #374151; border-color: #4b5563; }
+    .disc-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--disc-color, var(--blue));
+      transform: scaleX(0);
+      transition: transform .3s;
+      transform-origin: left;
+    }
+    .disc-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--disc-color, var(--blue)); }
+    .disc-card:hover::after { transform:scaleX(1); }
+    .disc-icon {
+      font-size: 2.8rem;
+      margin-bottom: .8rem;
+      display: block;
+    }
+    .disc-title {
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--gray-800);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .disc-title { color: var(--gray-100); }
+    .disc-desc {
+      font-size: .85rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-family: var(--font-sub);
+    }
+    .btn-disc {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .45rem .9rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .82rem;
+      text-decoration: none;
+      border: 2px solid var(--disc-color, var(--blue));
+      color: var(--disc-color, var(--blue));
+      transition: all .2s;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-disc:hover {
+      background: var(--disc-color, var(--blue));
+      color: var(--white);
+    }
+
+    /* ===================================
+       SECTION: METODOLOGIA
+    =================================== */
+    #metodologia { background: var(--white); }
+    .metodo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .metodo-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+    .metodo-step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .metodo-step-num {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: var(--white);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37,99,235,.3);
+    }
+    .metodo-step-content { }
+    .metodo-step-title {
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--gray-800);
+      margin-bottom: .3rem;
+    }
+    [data-theme="dark"] .metodo-step-title { color: var(--gray-100); }
+    .metodo-step-desc {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+      font-family: var(--font-sub);
+    }
+    .metodo-visual {
+      background: linear-gradient(135deg, var(--blue-pale), var(--yellow-light));
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .metodo-visual { background: linear-gradient(135deg, #1e3a5f, #451a03); }
+    .metodo-visual-emoji { font-size: 6rem; display: block; margin-bottom: 1rem; }
+    .metodo-features {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+      text-align: left;
+    }
+    .metodo-feature {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: .7rem 1rem;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--gray-800);
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .metodo-feature { background: #374151; color: var(--gray-200); }
+    .metodo-feature i { color: var(--green); }
+
+    /* ===================================
+       SECTION: BENEFÍCIOS
+    =================================== */
+    #beneficios { background: var(--off-white); }
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .beneficio-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      border: 2px solid var(--gray-200);
+      transition: all .3s;
+      position: relative;
+    }
+    [data-theme="dark"] .beneficio-card { background: #374151; border-color: #4b5563; }
+    .beneficio-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--blue-light); }
+    .beneficio-icon-wrap {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .beneficio-title {
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--gray-800);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .beneficio-title { color: var(--gray-100); }
+    .beneficio-desc {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      font-family: var(--font-sub);
+    }
+    .beneficio-num {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      font-family: var(--font-head);
+      font-size: 3.5rem;
+      color: var(--gray-200);
+      line-height: 1;
+      transition: color .3s;
+    }
+    [data-theme="dark"] .beneficio-num { color: #4b5563; }
+    .beneficio-card:hover .beneficio-num { color: var(--blue-pale); }
+
+    /* Progress bars section */
+    .progress-section { margin-top: 3rem; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--gray-800);
+      margin-bottom: .4rem;
+    }
+    [data-theme="dark"] .progress-label { color: var(--gray-200); }
+    .progress-bar-wrap {
+      height: 10px;
+      background: var(--gray-200);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    [data-theme="dark"] .progress-bar-wrap { background: #4b5563; }
+    .progress-bar {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      width: 0%;
+      transition: width 1.5s ease;
+    }
+
+    /* ===================================
+       SECTION: DEPOIMENTOS
+    =================================== */
+    #depoimentos {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #1e40af 100%);
+      padding: 5rem 0;
+      overflow: hidden;
+    }
+    .depo-header { margin-bottom: 3rem; }
+    .depo-header .section-label { background: rgba(255,255,255,.15); color: var(--yellow); }
+    .depo-header .section-title { color: var(--white); }
+    .depo-header .section-sub { color: rgba(255,255,255,.75); }
+    .depo-slider {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding: 1rem .5rem;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+      cursor: grab;
+    }
+    .depo-slider:active { cursor: grabbing; }
+    .depo-slider::-webkit-scrollbar { display: none; }
+    .depo-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255,255,255,.2);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      min-width: 320px;
+      max-width: 320px;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      transition: transform .3s;
+      position: relative;
+    }
+    .depo-card:hover { transform:translateY(-6px); }
+    .depo-quote-icon {
+      font-size: 3rem;
+      color: var(--yellow);
+      opacity: .6;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .depo-text {
+      font-size: .95rem;
+      color: rgba(255,255,255,.9);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-family: var(--font-sub);
+      font-style: italic;
+    }
+    .depo-stars { color: var(--yellow); font-size: 1rem; margin-bottom: .8rem; }
+    .depo-author {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .depo-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .depo-author-name {
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: .95rem;
+      color: var(--white);
+    }
+    .depo-author-role {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+      font-family: var(--font-sub);
+    }
+    .depo-verified {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      background: var(--green);
+      color: var(--white);
+      padding: .25rem .6rem;
+      border-radius: var(--radius-pill);
+      font-size: .72rem;
+      font-family: var(--font-sub);
+      font-weight: 700;
+    }
+    .depo-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .depo-btn {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,.15);
+      border: 1.5px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      cursor: pointer;
+      transition: all .2s;
+      font-size: 1.1rem;
+    }
+    .depo-btn:hover { background: rgba(255,255,255,.3); transform:scale(1.1); }
+    .depo-dots {
+      display: flex;
+      gap: .5rem;
+    }
+    .depo-dot {
+      width: 8px; height: 8px;
+      background: rgba(255,255,255,.3);
+      border-radius: 50%;
+      transition: all .3s;
+      cursor: pointer;
+    }
+    .depo-dot.active { background: var(--yellow); width: 24px; border-radius: 4px; }
+
+    /* ===================================
+       SECTION: PLANOS
+    =================================== */
+    #planos { background: var(--white); }
+    .planos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      align-items: start;
+    }
+    .plano-card {
+      background: var(--white);
+      border: 2.5px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      transition: all .3s;
+    }
+    [data-theme="dark"] .plano-card { background: #1f2937; border-color: #374151; }
+    .plano-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .plano-card.featured {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.1), var(--shadow-xl);
+      transform: scale(1.03);
+      background: linear-gradient(135deg, #fff, var(--blue-pale));
+    }
+    [data-theme="dark"] .plano-card.featured { background: linear-gradient(135deg, #1f2937, #1e3a5f); }
+    .plano-card.featured:hover { transform: scale(1.03) translateY(-6px); }
+    .plano-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: var(--white);
+      padding: .35rem 1rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: .8rem;
+      white-space: nowrap;
+    }
+    .plano-icon { font-size: 2.5rem; margin-bottom: .8rem; display: block; }
+    .plano-name {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      color: var(--blue-dark);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .plano-name { color: var(--gray-100); }
+    .plano-price {
+      font-family: var(--font-head);
+      font-size: 2.4rem;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    .plano-price span {
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .plano-period {
+      font-size: .85rem;
+      color: var(--gray-400);
+      font-family: var(--font-sub);
+      margin-bottom: 1.5rem;
+    }
+    .plano-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      margin-bottom: 1.8rem;
+      text-align: left;
+    }
+    .plano-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .88rem;
+      color: var(--gray-600);
+      font-family: var(--font-sub);
+      line-height: 1.4;
+    }
+    .plano-features li i { color: var(--green); flex-shrink: 0; margin-top: .15rem; }
+    .plano-features li.no i { color: var(--gray-400); }
+    .plano-features li.no { opacity: .5; text-decoration: line-through; }
+    .btn-plano {
+      display: block;
+      width: 100%;
+      padding: .85rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: all .2s;
+      border: 2.5px solid var(--blue);
+      color: var(--blue);
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-plano:hover { background: var(--blue); color: var(--white); transform:translateY(-2px); }
+    .btn-plano.featured-btn {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .btn-plano.featured-btn:hover { background: var(--blue-dark); }
+
+    /* Urgency message */
+    .urgency-msg {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .urgency-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: #fff5f5;
+      border: 1.5px solid #fca5a5;
+      color: var(--red);
+      padding: .6rem 1.2rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    [data-theme="dark"] .urgency-chip { background: #450a0a; border-color: #7f1d1d; }
+
+    /* ===================================
+       SECTION: FAQ
+    =================================== */
+    #faq { background: var(--off-white); }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    [data-theme="dark"] .faq-item { background: #374151; border-color: #4b5563; }
+    .faq-item.open { border-color: var(--blue-light); }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      gap: 1rem;
+      transition: background .2s;
+    }
+    .faq-question:hover { background: var(--gray-100); }
+    [data-theme="dark"] .faq-question:hover { background: #4b5563; }
+    .faq-q-text {
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--gray-800);
+      line-height: 1.4;
+    }
+    [data-theme="dark"] .faq-q-text { color: var(--gray-200); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      background: var(--blue-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: .85rem;
+      flex-shrink: 0;
+      transition: transform .3s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(180deg); background: var(--blue); color: var(--white); }
+    .faq-answer {
+      display: none;
+      padding: 0 1.5rem 1.2rem;
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      font-family: var(--font-sub);
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ===================================
+       SECTION: CONTATO
+    =================================== */
+    #contato { background: var(--white); }
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contato-info-title {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      color: var(--blue-dark);
+      margin-bottom: 1rem;
+    }
+    [data-theme="dark"] .contato-info-title { color: var(--gray-100); }
+    .contato-desc {
+      font-size: 1rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-family: var(--font-sub);
+    }
+    .contato-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .contato-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--gray-200);
+      transition: all .2s;
+    }
+    [data-theme="dark"] .contato-item { background: #374151; border-color: #4b5563; }
+    .contato-item:hover { border-color: var(--blue-light); }
+    .contato-item-icon {
+      width: 46px; height: 46px;
+      background: var(--blue-pale);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .contato-item-icon { background: #1e3a5f; }
+    .contato-item-label {
+      font-size: .8rem;
+      color: var(--gray-400);
+      font-family: var(--font-sub);
+      font-weight: 600;
+    }
+    .contato-item-value {
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--gray-800);
+    }
+    [data-theme="dark"] .contato-item-value { color: var(--gray-200); }
+    .social-row { display: flex; gap: .8rem; }
+    .social-btn {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all .2s;
+      color: var(--white);
+    }
+    .social-btn:hover { transform:translateY(-3px) scale(1.1); }
+    .social-instagram { background: linear-gradient(135deg, #e1306c, #833ab4); }
+    .social-facebook  { background: #1877f2; }
+    .social-youtube   { background: #ff0000; }
+    .social-tiktok    { background: #000; }
+    .social-whatsapp  { background: #25d366; }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--off-white);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      border: 2px solid var(--gray-200);
+    }
+    [data-theme="dark"] .contact-form { background: #1f2937; border-color: #374151; }
+    .contact-form-title {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      color: var(--blue-dark);
+      margin-bottom: 1.5rem;
+    }
+    [data-theme="dark"] .contact-form-title { color: var(--gray-100); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-label {
+      display: block;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--gray-600);
+      margin-bottom: .4rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: .95rem;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: all .2s;
+      outline: none;
+    }
+    [data-theme="dark"] .form-control {
+      background: #374151;
+      border-color: #4b5563;
+      color: var(--gray-200);
+    }
+    .form-control:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+    .form-control::placeholder { color: var(--gray-400); }
+    textarea.form-control { resize:vertical; min-height:100px; }
+    .btn-form-submit {
+      width: 100%;
+      padding: .95rem;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all .2s;
+      box-shadow: 0 6px 20px rgba(37,99,235,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+    }
+    .btn-form-submit:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(37,99,235,.45); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success .emoji { font-size: 4rem; display: block; margin-bottom: 1rem; }
+    .form-success-title {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      color: var(--green);
+      margin-bottom: .5rem;
+    }
+
+    /* ===================================
+       CTA BANNER
+    =================================== */
+    #cta-banner {
+      background: linear-gradient(135deg, var(--yellow-dark) 0%, var(--yellow) 50%, var(--orange) 100%);
+      padding: 4rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner-inner { position: relative; z-index: 2; }
+    .cta-banner-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--blue-dark);
+      margin-bottom: .8rem;
+    }
+    .cta-banner-sub {
+      font-size: 1.05rem;
+      color: rgba(26,58,107,.8);
+      font-family: var(--font-sub);
+      margin-bottom: 2rem;
+    }
+    .cta-banner-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-cta-main {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 1rem 2rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    }
+    .btn-cta-main:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,.25); }
+    .btn-cta-wpp {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--white);
+      color: var(--green-dark);
+      padding: 1rem 2rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 6px 20px rgba(0,0,0,.15);
+    }
+    .btn-cta-wpp:hover { transform:translateY(-3px); }
+    .cta-banner-shapes { position:absolute; inset:0; pointer-events:none; }
+    .cta-shape {
+      position:absolute;
+      font-size:4rem;
+      opacity:.12;
+    }
+    .cta-shape-1 { top:10%; left:5%; transform:rotate(-20deg); }
+    .cta-shape-2 { bottom:10%; right:5%; transform:rotate(20deg); }
+    .cta-shape-3 { top:50%; left:50%; transform:translate(-50%,-50%) rotate(10deg); font-size:8rem; }
+
+    /* ===================================
+       WHATSAPP FLOAT
+    =================================== */
+    .wpp-float {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .8rem;
+    }
+    .wpp-float-tooltip {
+      background: var(--white);
+      color: var(--gray-800);
+      padding: .5rem .9rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .82rem;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      animation: tooltipPulse 2s infinite;
+      opacity:0;
+      transform:translateX(10px);
+      transition:all .3s;
+    }
+    .wpp-float:hover .wpp-float-tooltip { opacity:1; transform:translateX(0); }
+    @keyframes tooltipPulse {
+      0%,100% { box-shadow:var(--shadow-md); }
+      50% { box-shadow:0 4px 20px rgba(37,211,102,.4); }
+    }
+    .wpp-float-btn {
+      width: 62px; height: 62px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--white);
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      transition: all .2s;
+      position: relative;
+    }
+    .wpp-float-btn::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      border:2px solid #25d366;
+      animation:wppRipple 2s infinite;
+    }
+    @keyframes wppRipple {
+      0%  { transform:scale(1); opacity:.8; }
+      100%{ transform:scale(1.8); opacity:0; }
+    }
+    .wpp-float-btn:hover { transform:scale(1.1); }
+
+    /* Back to top */
+    .back-top {
+      position: fixed;
+      bottom: 2rem; left: 2rem;
+      z-index: 2000;
+      width: 46px; height: 46px;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: var(--shadow-md);
+      transition: all .3s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .back-top.visible { opacity:1; transform:translateY(0); }
+    .back-top:hover { background: var(--blue-dark); transform:translateY(-3px); }
+
+    /* ===================================
+       FOOTER
+    =================================== */
+    footer {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,.75);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-bottom: 1rem;
+    }
+    .footer-logo-icon {
+      width: 46px; height: 46px;
+      background: var(--blue);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .footer-logo-text {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .footer-logo-text span { color: var(--yellow); }
+    .footer-desc {
+      font-size: .88rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-sub);
+    }
+    .footer-social { display: flex; gap: .6rem; }
+    .footer-social-btn {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.1);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      transition: all .2s;
+      font-size: .9rem;
+    }
+    .footer-social-btn:hover { background: var(--blue); color: var(--white); transform:translateY(-2px); }
+    .footer-col-title {
+      font-family: var(--font-sub);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: .88rem;
+      font-family: var(--font-sub);
+      transition: color .2s;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-links a::before { content:'›'; }
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: .88rem;
+      font-family: var(--font-sub);
+      margin-bottom: .7rem;
+      color: rgba(255,255,255,.7);
+    }
+    .footer-contact-item i { color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: .82rem;
+      font-family: var(--font-sub);
+      color: rgba(255,255,255,.5);
+    }
+    .footer-slogan {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      color: var(--yellow);
+    }
+
+    /* ===================================
+       MARKETING: TRUST SEALS ROW
+    =================================== */
+    .trust-row {
+      background: var(--white);
+      padding: 2rem 0;
+      border-top: 2px solid var(--gray-200);
+      border-bottom: 2px solid var(--gray-200);
+    }
+    [data-theme="dark"] .trust-row { background: #1f2937; border-color: #374151; }
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .trust-seal {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: .88rem;
+      color: var(--gray-600);
+    }
+    .trust-seal i { color: var(--green); font-size: 1.2rem; }
+    .trust-divider { width:1px; height:30px; background: var(--gray-200); }
+    [data-theme="dark"] .trust-divider { background: #374151; }
+
+    /* ===================================
+       SCROLL REVEAL ANIMATIONS
+    =================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-left.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-right.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .delay-1 { transition-delay: .1s; }
+    .delay-2 { transition-delay: .2s; }
+    .delay-3 { transition-delay: .3s; }
+    .delay-4 { transition-delay: .4s; }
+    .delay-5 { transition-delay: .5s; }
+    .delay-6 { transition-delay: .6s; }
+
+    /* ===================================
+       TYPING EFFECT
+    =================================== */
+    .typing-text { border-right: 3px solid var(--yellow); padding-right: 2px; }
+
+    /* ===================================
+       RESULT PROGRESS BAR (MARKETING)
+    =================================== */
+    #resultados {
+      background: linear-gradient(135deg, var(--green-light), var(--blue-pale));
+      padding: 4rem 0;
+    }
+    [data-theme="dark"] #resultados { background: linear-gradient(135deg, #022c22, #1e3a5f); }
+    .result-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--blue-dark);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .result-title { color: var(--gray-100); }
+    .result-sub {
+      font-family: var(--font-sub);
+      color: var(--gray-600);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .result-award {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .result-award-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .result-award-card { background: #1f2937; }
+    .result-award-card::before {
+      content:'';
+      position:absolute;
+      top:0;left:0;right:0;
+      height:4px;
+      background:linear-gradient(90deg,var(--green),var(--blue),var(--yellow));
+    }
+    .result-award-emoji { font-size:3.5rem; display:block; margin-bottom:.8rem; }
+    .result-award-num {
+      font-family: var(--font-head);
+      font-size: 3.5rem;
+      color: var(--green);
+      line-height:1;
+      margin-bottom:.3rem;
+    }
+    .result-award-label {
+      font-family: var(--font-sub);
+      font-weight:700;
+      font-size:.95rem;
+      color:var(--gray-600);
+    }
+
+    /* ===================================
+       RESPONSIVE BREAKPOINTS
+    =================================== */
+    @media (max-width:1024px) {
+      .disciplinas-grid { grid-template-columns:repeat(2,1fr); }
+      .planos-grid { grid-template-columns:repeat(2,1fr); }
+      .stats-grid  { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:768px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .btn-whatsapp-nav span { display:none; }
+      .hero-inner { grid-template-columns:1fr; text-align:center; }
+      .hero-visual { order:-1; }
+      .hero-buttons { justify-content:center; }
+      .hero-stats-row { justify-content:center; }
+      .sobre-grid { grid-template-columns:1fr; }
+      .sobre-visual { order:-1; }
+      .metodo-grid { grid-template-columns:1fr; }
+      .series-grid { grid-template-columns:repeat(3,1fr); }
+      .disciplinas-grid { grid-template-columns:1fr 1fr; }
+      .beneficios-grid { grid-template-columns:1fr; }
+      .planos-grid { grid-template-columns:1fr; }
+      .plano-card.featured { transform:none; }
+      .faq-grid { grid-template-columns:1fr; }
+      .contato-grid { grid-template-columns:1fr; }
+      .result-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; text-align:center; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .stat-divider { display:none; }
+      .form-row { grid-template-columns:1fr; }
+    }
+    @media (max-width:480px) {
+      .series-grid { grid-template-columns:repeat(2,1fr); }
+      .disciplinas-grid { grid-template-columns:1fr; }
+      .hero-illustration-emoji { font-size:5rem; }
+      .sobre-qualities { grid-template-columns:1fr; }
+    }
+
+    /* ===================================
+       MISC UTILITIES
+    =================================== */
+    .mt-1 { margin-top:.5rem; }
+    .mt-2 { margin-top:1rem; }
+    .mt-3 { margin-top:1.5rem; }
+    .mb-1 { margin-bottom:.5rem; }
+    .d-flex { display:flex; }
+    .align-center { align-items:center; }
+    .gap-1 { gap:.5rem; }
+    .gap-2 { gap:1rem; }
+    .fw-bold { font-weight:700; }
+    .color-blue { color:var(--blue); }
+    .color-green { color:var(--green); }
+    .color-yellow { color:var(--yellow-dark); }
+
+    /* ===================================
+       NOTIFY TOAST
+    =================================== */
+    .toast {
+      position:fixed;
+      bottom:6rem; right:2rem;
+      background:var(--white);
+      border:2px solid var(--green);
+      border-radius:var(--radius-md);
+      padding:.8rem 1.2rem;
+      box-shadow:var(--shadow-lg);
+      font-family:var(--font-sub);
+      font-weight:700;
+      font-size:.88rem;
+      color:var(--gray-800);
+      z-index:3000;
+      display:flex;
+      align-items:center;
+      gap:.7rem;
+      transform:translateX(120%);
+      transition:transform .4s ease;
+    }
+    [data-theme="dark"] .toast { background:#1f2937; color:var(--gray-200); }
+    .toast.show { transform:translateX(0); }
+    .toast i { color:var(--green); font-size:1.2rem; }
+
+    /* Scroll progress */
+    #scroll-progress {
+      position:fixed;
+      top:70px; left:0;
+      height:3px;
+      background:linear-gradient(90deg,var(--blue),var(--yellow),var(--green));
+      z-index:1001;
+      width:0%;
+      transition:width .1s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================
+       LOADING SCREEN
+  =================================== -->
+  <div id="loading-screen">
+    <div class="loading-logo">📚 Tia Joseth</div>
+    <div class="loading-tagline">Carregando algo especial para você...</div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar"></div>
+    </div>
+    <div class="loading-icons">
+      <span>📖</span><span>✏️</span><span>🎯</span><span>⭐</span>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- ===================================
+       NAVBAR
+  =================================== -->
+  <nav id="navbar" role="navigation" aria-label="Menu principal">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Ir para início">
+        <div class="nav-logo-icon">📚</div>
+        <div class="nav-logo-text">Tia Joseth<br><span>Reforço Escolar</span></div>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#series">Séries</a></li>
+        <li><a href="#disciplinas">Disciplinas</a></li>
+        <li><a href="#metodologia">Metodologia</a></li>
+        <li><a href="#beneficios">Benefícios</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="dark-toggle" id="darkToggle" aria-label="Alternar modo escuro">🌙</button>
+        <a href="https://wa.me/5500000000000?text=Olá,%20quero%20saber%20mais%20sobre%20as%20aulas!" 
+           target="_blank" class="btn-whatsapp-nav">
+          <i class="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu mobile" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobileNav" role="navigation" aria-label="Menu mobile">
+    <a href="#sobre" onclick="closeMobileNav()">📖 Sobre a Tia Joseth</a>
+    <a href="#series" onclick="closeMobileNav()">🎓 Séries (1º ao 9º)</a>
+    <a href="#disciplinas" onclick="closeMobileNav()">📐 Disciplinas</a>
+    <a href="#metodologia" onclick="closeMobileNav()">🧠 Metodologia</a>
+    <a href="#beneficios" onclick="closeMobileNav()">⭐ Benefícios</a>
+    <a href="#depoimentos" onclick="closeMobileNav()">💬 Depoimentos</a>
+    <a href="#planos" onclick="closeMobileNav()">💰 Planos e Valores</a>
+    <a href="#faq" onclick="closeMobileNav()">❓ Perguntas Frequentes</a>
+    <a href="#contato" onclick="closeMobileNav()">📞 Contato</a>
+    <a href="https://wa.me/5500000000000?text=Olá,%20quero%20saber%20mais!" target="_blank"
+       class="mobile-nav-whatsapp" onclick="closeMobileNav()">
+      <i class="fab fa-whatsapp"></i> Falar no WhatsApp Agora
+    </a>
+  </nav>
+
+  <!-- ===================================
+       URGENCY BAR
+  =================================== -->
+  <div class="urgency-bar" role="alert" aria-live="polite">
+    <span class="blink">🔥</span>
+    &nbsp;ATENÇÃO: Últimas vagas disponíveis para este mês!&nbsp;
+    <span class="blink">⏰</span>
+    &nbsp;Não perca a chance de garantir o futuro do seu filho!&nbsp;
+    <span class="blink">🎯</span>
+  </div>
+
+  <!-- ===================================
+       HERO SECTION
+  =================================== -->
+  <section id="hero" aria-label="Seção principal">
+    <div class="hero-bg-shapes">
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+      <div class="hero-shape hero-shape-3"></div>
+      <div class="hero-dots"></div>
+      <span class="floating-emoji">📚</span>
+      <span class="floating-emoji">✏️</span>
+      <span class="floating-emoji">🎯</span>
+      <span class="floating-emoji">⭐</span>
+      <span class="floating-emoji">📐</span>
+      <span class="floating-emoji">🏆</span>
+    </div>
+
+    <div class="hero-inner">
+      <!-- Left: Text -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-star" style="color:var(--yellow)"></i>
+          Mais de 300 alunos aprovados com excelência
+        </div>
+        <h1 class="hero-title">
+          Seu filho merece<br><span class="highlight" id="typingTarget">aprender de verdade!</span>
+        </h1>
+        <p class="hero-subtitle">
+          Reforço escolar especializado do <strong>1º ao 9º ano</strong> com acompanhamento individual, 
+          carinho, disciplina e resultados reais. Porque cada criança tem seu tempo — e nós respeitamos isso.
+        </p>
+        <div class="hero-stats-row">
+          <div class="hero-stat">
+            <div class="hero-stat-num">300+</div>
+            <div class="hero-stat-label">Alunos Atendidos</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.2);margin:0 .5rem"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">98%</div>
+            <div class="hero-stat-label">Aprovação</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.2);margin:0 .5rem"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">8+</div>
+            <div class="hero-stat-label">Anos de Exp.</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.2);margin:0 .5rem"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">5⭐</div>
+            <div class="hero-stat-label">Avaliação</div>
+          </div>
+        </div>
+        <div class="hero-buttons">
+          <a href="#contato" class="btn-hero-primary">
+            <i class="fas fa-calendar-check"></i>
+            Aula Experimental Gratuita
+          </a>
+          <a href="https://wa.me/5500000000000?text=Olá,%20quero%20saber%20mais!" 
+             target="_blank" class="btn-hero-wpp">
+            <i class="fab fa-whatsapp"></i>
+            Falar no WhatsApp
+          </a>
+          <a href="#depoimentos" class="btn-hero-outline">
+            <i class="fas fa-star"></i>
+            Ver Depoimentos
+          </a>
+          <a href="#metodologia" class="btn-hero-outline">
+            <i class="fas fa-lightbulb"></i>
+            Metodologia
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div class="hero-visual">
+        <div class="hero-illustration">
+          <span class="hero-illustration-emoji">👩‍🏫</span>
+          <div class="hero-illustration-title">Tia Joseth</div>
+          <div class="hero-illustration-sub">Professora apaixonada por ensinar</div>
+        </div>
+        <div class="hero-trust-badges">
+          <div class="hero-trust-badge">
+            <i class="fas fa-shield-alt"></i> Metodologia Comprovada
+          </div>
+          <div class="hero-trust-badge">
+            <i class="fas fa-heart"></i> Ensino com Carinho
+          </div>
+          <div class="hero-trust-badge">
+            <i class="fas fa-chart-line"></i> Resultados Reais
+          </div>
+        </div>
+        <div class="hero-rating">
+          <span class="stars">★★★★★</span>
+          <strong>5.0</strong> · 150+ avaliações de pais
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       TRUST SEALS
+  =================================== -->
+  <div class="trust-row" role="complementary">
+    <div class="trust-inner container">
+      <div class="trust-seal"><i class="fas fa-check-circle"></i> Metodologia Certificada</div>
+      <div class="trust-divider"></div>
+      <div class="trust-seal"><i class="fas fa-user-graduate"></i> 8+ Anos de Experiência</div>
+      <div class="trust-divider"></div>
+      <div class="trust-seal"><i class="fas fa-star"></i> Avaliação 5 Estrelas</div>
+      <div class="trust-divider"></div>
+      <div class="trust-seal"><i class="fas fa-heart"></i> Ensino Humanizado</div>
+      <div class="trust-divider"></div>
+      <div class="trust-seal"><i class="fas fa-shield-alt"></i> Satisfação Garantida</div>
+    </div>
+  </div>
+
+  <!-- ===================================
+       STATS COUNTER
+  =================================== -->
+  <section id="stats" aria-label="Estatísticas">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <span class="stat-icon">👩‍🎓</span>
+          <span class="stat-num counter" data-target="300">0</span>
+          <span class="stat-label">Alunos Atendidos com Sucesso</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card reveal delay-2">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-num counter" data-target="98">0</span>
+          <span class="stat-label">% Taxa de Aprovação Escolar</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card reveal delay-3">
+          <span class="stat-icon">📅</span>
+          <span class="stat-num counter" data-target="8">0</span>
+          <span class="stat-label">Anos de Experiência Educacional</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card reveal delay-4">
+          <span class="stat-icon">💬</span>
+          <span class="stat-num counter" data-target="150">0</span>
+          <span class="stat-label">Famílias Satisfeitas e Felizes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       SOBRE A TIA JOSETH
+  =================================== -->
+  <section id="sobre" class="section-pad" aria-label="Sobre a Tia Joseth">
+    <div class="container">
+      <div class="sobre-grid">
+        <!-- Visual -->
+        <div class="sobre-visual reveal-left">
+          <div class="sobre-bg-circle"></div>
+          <div class="sobre-avatar-wrap">
+            <div class="sobre-avatar">👩‍🏫</div>
+            <div class="sobre-avatar-badge">
+              ⭐ 8 Anos<br>de Experiência
+            </div>
+            <div class="sobre-exp-card">
+              🏆 +300 Alunos
+            </div>
+          </div>
+        </div>
+        <!-- Content -->
+        <div class="sobre-content reveal-right">
+          <div class="section-label">
+            <i class="fas fa-heart"></i> Quem é a Tia Joseth?
+          </div>
+          <h2 class="section-title">Uma professora que<br><span>ama o que faz</span></h2>
+          <p class="sobre-desc">
+            Joseth é uma educadora apaixonada com mais de 8 anos dedicados a transformar 
+            a relação das crianças e adolescentes com o aprendizado. Com formação em Pedagogia 
+            e especialização em Psicopedagogia, ela desenvolveu uma metodologia única que 
+            combina carinho, disciplina e técnicas modernas de ensino.
+          </p>
+          <p class="sobre-desc">
+            Cada aluno é único. Por isso, ela cria um plano de estudo personalizado para 
+            cada criança, identificando suas dificuldades e potencializando seus talentos. 
+            O resultado? Alunos mais confiantes, notas melhores e famílias tranquilas.
+          </p>
+          <div class="sobre-quote">
+            "Acredito que todo aluno pode aprender — basta encontrar a forma certa de ensinar. 
+            É isso que me motiva todos os dias."
+          </div>
+          <div class="sobre-qualities">
+            <div class="quality-card">
+              <div class="quality-icon">❤️</div>
+              <span class="quality-text">Ensino com Carinho e Dedicação</span>
+            </div>
+            <div class="quality-card">
+              <div class="quality-icon">📖</div>
+              <span class="quality-text">Explicações Simples e Claras</span>
+            </div>
+            <div class="quality-card">
+              <div class="quality-icon">🎯</div>
+              <span class="quality-text">Foco em Resultados Reais</span>
+            </div>
+            <div class="quality-card">
+              <div class="quality-icon">🧠</div>
+              <span class="quality-text">Desenvolvimento da Autoconfiança</span>
+            </div>
+            <div class="quality-card">
+              <div class="quality-icon">🏆</div>
+              <span class="quality-text">Metodologia Comprovada</span>
+            </div>
+            <div class="quality-card">
+              <div class="quality-icon">👨‍👩‍👧</div>
+              <span class="quality-text">Parceria com os Pais</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       SÉRIES: 1º AO 9º ANO
+  =================================== -->
+  <section id="series" class="section-pad" aria-label="Séries atendidas">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="section-label"><i class="fas fa-graduation-cap"></i> Atendimento Especializado</div>
+        <h2 class="section-title">Do <span>1º ao 9º ano</span> com excelência</h2>
+        <p class="section-sub">Clique no ano do seu filho para ver as matérias ensinadas, dificuldades comuns e o que trabalhamos juntos.</p>
+      </div>
+      <div class="series-grid">
+
+        <button class="serie-btn serie-1 reveal delay-1" onclick="openModal('serie1')" aria-label="Saiba mais sobre o 1º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">🌱</span>
+          <div class="serie-name">1º Ano</div>
+          <div class="serie-tagline">Alfabetização e leitura inicial</div>
+        </button>
+
+        <button class="serie-btn serie-2 reveal delay-2" onclick="openModal('serie2')" aria-label="Saiba mais sobre o 2º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">🦋</span>
+          <div class="serie-name">2º Ano</div>
+          <div class="serie-tagline">Leitura fluente e matemática</div>
+        </button>
+
+        <button class="serie-btn serie-3 reveal delay-3" onclick="openModal('serie3')" aria-label="Saiba mais sobre o 3º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">🌟</span>
+          <div class="serie-name">3º Ano</div>
+          <div class="serie-tagline">Escrita e cálculo avançado</div>
+        </button>
+
+        <button class="serie-btn serie-4 reveal delay-1" onclick="openModal('serie4')" aria-label="Saiba mais sobre o 4º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">🚀</span>
+          <div class="serie-name">4º Ano</div>
+          <div class="serie-tagline">Interpretação e ciências</div>
+        </button>
+
+        <button class="serie-btn serie-5 reveal delay-2" onclick="openModal('serie5')" aria-label="Saiba mais sobre o 5º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">🎓</span>
+          <div class="serie-name">5º Ano</div>
+          <div class="serie-tagline">Consolidação do ensino fundamental I</div>
+        </button>
+
+        <button class="serie-btn serie-6 reveal delay-3" onclick="openModal('serie6')" aria-label="Saiba mais sobre o 6º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">⚡</span>
+          <div class="serie-name">6º Ano</div>
+          <div class="serie-tagline">Transição e fundamentos</div>
+        </button>
+
+        <button class="serie-btn serie-7 reveal delay-1" onclick="openModal('serie7')" aria-label="Saiba mais sobre o 7º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">🔬</span>
+          <div class="serie-name">7º Ano</div>
+          <div class="serie-tagline">Ciências e matemática aprofundada</div>
+        </button>
+
+        <button class="serie-btn serie-8 reveal delay-2" onclick="openModal('serie8')" aria-label="Saiba mais sobre o 8º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">📡</span>
+          <div class="serie-name">8º Ano</div>
+          <div class="serie-tagline">Álgebra, história e redação</div>
+        </button>
+
+        <button class="serie-btn serie-9 reveal delay-3" onclick="openModal('serie9')" aria-label="Saiba mais sobre o 9º ano">
+          <div class="serie-glow"></div>
+          <span class="serie-emoji">🏆</span>
+          <div class="serie-name">9º Ano</div>
+          <div class="serie-tagline">Preparação para o ensino médio</div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALS DAS SÉRIES -->
+  <!-- Modal 1º Ano -->
+  <div class="modal-overlay" id="modal-serie1" role="dialog" aria-modal="true" aria-label="Informações do 1º Ano">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">🌱</span>
+        <div>
+          <div class="modal-header-title">1º Ano</div>
+          <div class="modal-header-sub">Ensino Fundamental I — Início da jornada!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie1')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Alfabetização</span>
+          <span class="modal-tag">Leitura Inicial</span>
+          <span class="modal-tag">Escrita</span>
+          <span class="modal-tag">Matemática Básica</span>
+          <span class="modal-tag">Consciência Fonológica</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Dificuldade em reconhecer letras e sons</li>
+          <li>Juntar sílabas para formar palavras</li>
+          <li>Noção de números e quantidades</li>
+          <li>Coordenação motora para escrita</li>
+          <li>Concentração e foco durante o estudo</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Alfabetização completa com método fônico e global</li>
+          <li>Desenvolvimento da leitura de forma lúdica</li>
+          <li>Matemática concreta com materiais manipuláveis</li>
+          <li>Escrita espontânea e dirigida</li>
+          <li>Jogos educativos que tornam o aprendizado divertido</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Olá,%20meu%20filho%20está%20no%201º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 1º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2º Ano -->
+  <div class="modal-overlay" id="modal-serie2" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">🦋</span>
+        <div>
+          <div class="modal-header-title">2º Ano</div>
+          <div class="modal-header-sub">Ensino Fundamental I — Leitura fluente!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie2')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Leitura Fluente</span>
+          <span class="modal-tag">Produção de Texto</span>
+          <span class="modal-tag">Adição e Subtração</span>
+          <span class="modal-tag">Ortografia</span>
+          <span class="modal-tag">Gramática Inicial</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Leitura silabada sem fluência</li>
+          <li>Erros ortográficos frequentes</li>
+          <li>Dificuldade com operações matemáticas simples</li>
+          <li>Compreensão de textos curtos</li>
+          <li>Organização do caderno e do estudo</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Fluência leitora com práticas diárias</li>
+          <li>Ortografia através de jogos e ditados criativos</li>
+          <li>Matemática com materiais concretos e jogos</li>
+          <li>Produção textual com temas do cotidiano</li>
+          <li>Rotina de estudos organizada e produtiva</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%202º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 2º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3º Ano -->
+  <div class="modal-overlay" id="modal-serie3" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">🌟</span>
+        <div>
+          <div class="modal-header-title">3º Ano</div>
+          <div class="modal-header-sub">Escrita e cálculo avançando!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie3')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Interpretação de Texto</span>
+          <span class="modal-tag">Multiplicação</span>
+          <span class="modal-tag">Divisão</span>
+          <span class="modal-tag">Gramática</span>
+          <span class="modal-tag">Ciências</span>
+          <span class="modal-tag">História</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Tabuada e operações de multiplicação</li>
+          <li>Interpretação de problemas matemáticos</li>
+          <li>Ortografia de palavras mais complexas</li>
+          <li>Interpretação de textos narrativos</li>
+          <li>Conteúdos de Ciências e História</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Tabuada com músicas, jogos e repetição criativa</li>
+          <li>Resolução de problemas com estratégias visuais</li>
+          <li>Leitura e interpretação com perguntas guiadas</li>
+          <li>Regras ortográficas de forma lúdica</li>
+          <li>Ciências e História com mapas e recursos visuais</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%203º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 3º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4º Ano -->
+  <div class="modal-overlay" id="modal-serie4" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">🚀</span>
+        <div>
+          <div class="modal-header-title">4º Ano</div>
+          <div class="modal-header-sub">Interpretação e ciências ganham força!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie4')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Português Avançado</span>
+          <span class="modal-tag">Fração</span>
+          <span class="modal-tag">Geometria</span>
+          <span class="modal-tag">Ciências</span>
+          <span class="modal-tag">História do Brasil</span>
+          <span class="modal-tag">Geografia</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Frações e números decimais</li>
+          <li>Análise morfológica e sintática</li>
+          <li>Interpretação de gráficos e tabelas</li>
+          <li>Conteúdos históricos e geográficos</li>
+          <li>Produção de textos argumentativos simples</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Frações com exemplos práticos do dia a dia</li>
+          <li>Gramática com análise de textos reais</li>
+          <li>Mapas conceituais para história e geografia</li>
+          <li>Interpretação com estratégias de leitura ativa</li>
+          <li>Organização e método de estudo eficiente</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%204º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 4º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5º Ano -->
+  <div class="modal-overlay" id="modal-serie5" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">🎓</span>
+        <div>
+          <div class="modal-header-title">5º Ano</div>
+          <div class="modal-header-sub">Conclusão do Fundamental I com chave de ouro!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie5')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Redação</span>
+          <span class="modal-tag">Matemática Completa</span>
+          <span class="modal-tag">Ciências</span>
+          <span class="modal-tag">História</span>
+          <span class="modal-tag">Geografia</span>
+          <span class="modal-tag">Inglês Básico</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Redação e coesão textual</li>
+          <li>Operações com números inteiros e decimais</li>
+          <li>Preparação para a transição ao 6º ano</li>
+          <li>Inglês e suas primeiras estruturas</li>
+          <li>Conteúdos acumulados de anos anteriores</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Revisão completa de todo o ensino fundamental I</li>
+          <li>Redação com estrutura introdução, desenvolvimento e conclusão</li>
+          <li>Matemática com foco em resolução de problemas complexos</li>
+          <li>Inglês com vocabulário básico e conversação inicial</li>
+          <li>Preparação psicológica e acadêmica para o 6º ano</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%205º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 5º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6º Ano -->
+  <div class="modal-overlay" id="modal-serie6" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">⚡</span>
+        <div>
+          <div class="modal-header-title">6º Ano</div>
+          <div class="modal-header-sub">Grande transição — início do Fundamental II!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie6')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Matemática</span>
+          <span class="modal-tag">Português</span>
+          <span class="modal-tag">Ciências</span>
+          <span class="modal-tag">História</span>
+          <span class="modal-tag">Geografia</span>
+          <span class="modal-tag">Inglês</span>
+          <span class="modal-tag">Redação</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Choque com o novo ritmo e múltiplos professores</li>
+          <li>Números negativos e equações simples</li>
+          <li>Análise sintática e morfológica</li>
+          <li>Organização com muitas matérias</li>
+          <li>Queda nas notas nessa transição</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Adaptação ao novo modelo de ensino fundamental II</li>
+          <li>Organização de agenda e rotina de estudos</li>
+          <li>Fundamentos matemáticos sólidos para os anos seguintes</li>
+          <li>Redação dissertativa com introdução ao argumentativo</li>
+          <li>Inglês com foco em gramática e vocabulário do cotidiano</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%206º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 6º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7º Ano -->
+  <div class="modal-overlay" id="modal-serie7" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">🔬</span>
+        <div>
+          <div class="modal-header-title">7º Ano</div>
+          <div class="modal-header-sub">Ciências e matemática se aprofundam!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie7')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Álgebra</span>
+          <span class="modal-tag">Geometria</span>
+          <span class="modal-tag">Biologia</span>
+          <span class="modal-tag">Química Básica</span>
+          <span class="modal-tag">Português</span>
+          <span class="modal-tag">Inglês</span>
+          <span class="modal-tag">Redação</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Equações do 1º grau e expressões algébricas</li>
+          <li>Sistemas de equações simples</li>
+          <li>Ciências com conteúdo mais denso</li>
+          <li>Produção de textos dissertativos</li>
+          <li>Queda na motivação e foco</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Álgebra com exemplos práticos e visuais</li>
+          <li>Ciências com experimentos e mapas mentais</li>
+          <li>Técnicas de produção textual eficazes</li>
+          <li>Motivação e gestão de tempo para adolescentes</li>
+          <li>Inglês com conversação e gramática avançada</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%207º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 7º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8º Ano -->
+  <div class="modal-overlay" id="modal-serie8" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">📡</span>
+        <div>
+          <div class="modal-header-title">8º Ano</div>
+          <div class="modal-header-sub">Álgebra, história e redação avançada!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie8')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Funções</span>
+          <span class="modal-tag">Equações 2º Grau</span>
+          <span class="modal-tag">Física Básica</span>
+          <span class="modal-tag">Química</span>
+          <span class="modal-tag">Redação Dissertativa</span>
+          <span class="modal-tag">Inglês Avançado</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Equações do 2º grau e funções</li>
+          <li>Física — conceitos básicos de movimento e energia</li>
+          <li>Química — tabela periódica e reações</li>
+          <li>Redação dissertativa-argumentativa</li>
+          <li>Gerenciar muitas matérias e provas simultâneas</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Matemática com resolução passo a passo</li>
+          <li>Física e Química com exemplos do cotidiano</li>
+          <li>Redação com técnicas avançadas de argumentação</li>
+          <li>Gestão de tempo e estratégias de estudo para provas</li>
+          <li>Inglês com preparação para provas e certificações</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%208º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 8º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 9º Ano -->
+  <div class="modal-overlay" id="modal-serie9" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-header-icon">🏆</span>
+        <div>
+          <div class="modal-header-title">9º Ano</div>
+          <div class="modal-header-sub">Preparação completa para o Ensino Médio!</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('serie9')" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-title"><i class="fas fa-book"></i> Matérias Ensinadas</div>
+        <div class="modal-tags">
+          <span class="modal-tag">Matemática Avançada</span>
+          <span class="modal-tag">Física</span>
+          <span class="modal-tag">Química</span>
+          <span class="modal-tag">Biologia</span>
+          <span class="modal-tag">Redação ENEM</span>
+          <span class="modal-tag">Inglês</span>
+          <span class="modal-tag">História</span>
+          <span class="modal-tag">Geografia</span>
+        </div>
+        <div class="modal-section-title"><i class="fas fa-exclamation-circle"></i> Dificuldades Comuns</div>
+        <ul class="modal-list">
+          <li>Pressão para passar para o ensino médio com boa base</li>
+          <li>Conteúdos acumulados de todo o fundamental II</li>
+          <li>Redação dissertativa no estilo ENEM</li>
+          <li>Ansiedade com provas e avaliações</li>
+          <li>Falta de base sólida em matemática e ciências</li>
+        </ul>
+        <div class="modal-section-title"><i class="fas fa-star"></i> O que trabalhamos</div>
+        <ul class="modal-list">
+          <li>Revisão estratégica de todo o fundamental II</li>
+          <li>Redação no estilo ENEM com nota máxima</li>
+          <li>Simulados e treinos de provas com feedback personalizado</li>
+          <li>Técnicas antissestresse e preparação emocional</li>
+          <li>Plano de estudo intensivo personalizado para o aluno</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Meu%20filho%20está%20no%209º%20Ano%20e%20precisa%20de%20reforço!" 
+           target="_blank" class="modal-cta">
+          <i class="fab fa-whatsapp"></i> Agendar Aula para o 9º Ano
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================
+       DISCIPLINAS
+  =================================== -->
+  <section id="disciplinas" class="section-pad" aria-label="Disciplinas ensinadas">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="section-label"><i class="fas fa-pencil-alt"></i> Todas as Matérias</div>
+        <h2 class="section-title">Disciplinas que <span>ensinamos com maestria</span></h2>
+        <p class="section-sub">Nosso ensino cobre todas as disciplinas escolares do currículo nacional, com abordagem personalizada.</p>
+      </div>
+      <div class="disciplinas-grid">
+
+        <div class="disc-card reveal delay-1" style="--disc-color:#2563eb">
+          <span class="disc-icon">🔢</span>
+          <div class="disc-title">Matemática</div>
+          <p class="disc-desc">Do básico ao avançado: operações, frações, álgebra, geometria e resolução de problemas com exemplos práticos.</p>
+          <button class="btn-disc" onclick="openDiscModal('mat')" style="--disc-color:#2563eb">Saiba Mais →</button>
+        </div>
+
+        <div class="disc-card reveal delay-2" style="--disc-color:#10b981">
+          <span class="disc-icon">📝</span>
+          <div class="disc-title">Português</div>
+          <p class="disc-desc">Leitura, escrita, gramática, interpretação de texto e redação. Desenvolvemos a comunicação completa do aluno.</p>
+          <button class="btn-disc" onclick="openDiscModal('port')" style="--disc-color:#10b981">Saiba Mais →</button>
+        </div>
+
+        <div class="disc-card reveal delay-3" style="--disc-color:#f97316">
+          <span class="disc-icon">🔬</span>
+          <div class="disc-title">Ciências</div>
+          <p class="disc-desc">Biologia, Física e Química de forma simples, com experimentos e exemplos do cotidiano que facilitam o aprendizado.</p>
+          <button class="btn-disc" onclick="openDiscModal('cie')" style="--disc-color:#f97316">Saiba Mais →</button>
+        </div>
+
+        <div class="disc-card reveal delay-4" style="--disc-color:#8b5cf6">
+          <span class="disc-icon">🏛️</span>
+          <div class="disc-title">História</div>
+          <p class="disc-desc">Contexto histórico brasileiro e mundial com linhas do tempo, mapas conceituais e histórias envolventes.</p>
+          <button class="btn-disc" onclick="openDiscModal('hist')" style="--disc-color:#8b5cf6">Saiba Mais →</button>
+        </div>
+
+        <div class="disc-card reveal delay-1" style="--disc-color:#14b8a6">
+          <span class="disc-icon">🌍</span>
+          <div class="disc-title">Geografia</div>
+          <p class="disc-desc">Estudo do espaço geográfico brasileiro e mundial com mapas, gráficos e contextualização atual.</p>
+          <button class="btn-disc" onclick="openDiscModal('geo')" style="--disc-color:#14b8a6">Saiba Mais →</button>
+        </div>
+
+        <div class="disc-card reveal delay-2" style="--disc-color:#ec4899">
+          <span class="disc-icon">🇺🇸</span>
+          <div class="disc-title">Inglês</div>
+          <p class="disc-desc">Gramática, vocabulário e conversação. Do básico ao avançado, com método comunicativo e divertido.</p>
+          <button class="btn-disc" onclick="openDiscModal('ing')" style="--disc-color:#ec4899">Saiba Mais →</button>
+        </div>
+
+        <div class="disc-card reveal delay-3" style="--disc-color:#d97706">
+          <span class="disc-icon">✍️</span>
+          <div class="disc-title">Redação</div>
+          <p class="disc-desc">Produção textual completa: dissertativo-argumentativo, narrativo e descritivo. Técnicas para notas altas.</p>
+          <button class="btn-disc" onclick="openDiscModal('red')" style="--disc-color:#d97706">Saiba Mais →</button>
+        </div>
+
+        <div class="disc-card reveal delay-4" style="--disc-color:#6366f1">
+          <span class="disc-icon">📖</span>
+          <div class="disc-title">Interpretação</div>
+          <p class="disc-desc">Estratégias de leitura ativa e interpretação crítica de textos informativos, literários e argumentativos.</p>
+          <button class="btn-disc" onclick="openDiscModal('int')" style="--disc-color:#6366f1">Saiba Mais →</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       METODOLOGIA
+  =================================== -->
+  <section id="metodologia" class="section-pad" aria-label="Nossa metodologia">
+    <div class="container">
+      <div class="metodo-grid">
+        <div class="reveal-left">
+          <div class="section-label"><i class="fas fa-lightbulb"></i> Como ensinamos</div>
+          <h2 class="section-title">Metodologia que <span>transforma vidas</span></h2>
+          <p class="section-sub" style="margin-bottom:2rem">
+            Nossa abordagem combina técnicas modernas de ensino com o calor humano que cada criança precisa para se desenvolver de verdade.
+          </p>
+          <div class="metodo-steps">
+            <div class="metodo-step">
+              <div class="metodo-step-num">1</div>
+              <div class="metodo-step-content">
+                <div class="metodo-step-title">Diagnóstico Personalizado</div>
+                <p class="metodo-step-desc">Avaliamos as dificuldades específicas do aluno para criar um plano de estudo sob medida, respeitando seu ritmo e estilo de aprendizagem.</p>
+              </div>
+            </div>
+            <div class="metodo-step">
+              <div class="metodo-step-num">2</div>
+              <div class="metodo-step-content">
+                <div class="metodo-step-title">Aulas Interativas e Dinâmicas</div>
+                <p class="metodo-step-desc">Utilizamos jogos educativos, mapas mentais, materiais visuais e tecnologia para tornar o aprendizado envolvente e eficiente.</p>
+              </div>
+            </div>
+            <div class="metodo-step">
+              <div class="metodo-step-num">3</div>
+              <div class="metodo-step-content">
+                <div class="metodo-step-title">Acompanhamento Contínuo</div>
+                <p class="metodo-step-desc">Monitoramos a evolução do aluno com relatórios periódicos para os pais, ajustando o plano conforme necessário.</p>
+              </div>
+            </div>
+            <div class="metodo-step">
+              <div class="metodo-step-num">4</div>
+              <div class="metodo-step-content">
+                <div class="metodo-step-title">Resultado Garantido</div>
+                <p class="metodo-step-desc">Nosso método comprovado gera resultados visíveis em poucas semanas: mais confiança, melhor desempenho e notas que sobem.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="metodo-visual">
+            <span class="metodo-visual-emoji">🧠</span>
+            <div class="metodo-features">
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Aulas individuais 100% personalizadas</div>
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Material didático exclusivo</div>
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Relatório semanal para os pais</div>
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Apoio por WhatsApp entre as aulas</div>
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Flexibilidade de horários</div>
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Reposição de aulas garantida</div>
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Técnicas modernas de memorização</div>
+              <div class="metodo-feature"><i class="fas fa-check-circle"></i> Ambiente acolhedor e seguro</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       RESULTADOS / MARKETING
+  =================================== -->
+  <section id="resultados" aria-label="Resultados comprovados">
+    <div class="container">
+      <div class="result-grid">
+        <div class="reveal-left">
+          <div class="section-label" style="background:rgba(255,255,255,.3);color:var(--green-dark)">
+            <i class="fas fa-chart-line"></i> Resultados Comprovados
+          </div>
+          <div class="result-title">Números que <span style="color:var(--blue)">falam por si</span></div>
+          <p class="result-sub">Veja o impacto real do nosso reforço no desempenho escolar dos alunos.</p>
+
+          <div class="progress-section">
+            <div class="progress-label"><span>📊 Melhora nas notas escolares</span><span>95%</span></div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="background:linear-gradient(90deg,var(--blue),var(--blue-light))" data-width="95"></div>
+            </div>
+
+            <div class="progress-label"><span>💪 Aumento da autoconfiança</span><span>98%</span></div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="background:linear-gradient(90deg,var(--green),#34d399)" data-width="98"></div>
+            </div>
+
+            <div class="progress-label"><span>📚 Aprovação no ano escolar</span><span>99%</span></div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="background:linear-gradient(90deg,var(--yellow-dark),var(--yellow))" data-width="99"></div>
+            </div>
+
+            <div class="progress-label"><span>😊 Satisfação das famílias</span><span>100%</span></div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="background:linear-gradient(90deg,var(--purple),#a78bfa)" data-width="100"></div>
+            </div>
+
+            <div class="progress-label"><span>🎯 Melhora no foco e concentração</span><span>92%</span></div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="background:linear-gradient(90deg,var(--orange),#fb923c)" data-width="92"></div>
+            </div>
+          </div>
+        </div>
+        <div class="result-award reveal-right">
+          <div class="result-award-card">
+            <span class="result-award-emoji">🏆</span>
+            <div class="result-award-num" id="aw1">300+</div>
+            <div class="result-award-label">Alunos Transformados</div>
+          </div>
+          <div class="result-award-card">
+            <span class="result-award-emoji">⭐</span>
+            <div class="result-award-num" style="color:var(--yellow-dark)">5.0</div>
+            <div class="result-award-label">Avaliação Média no Google</div>
+          </div>
+          <div class="result-award-card">
+            <span class="result-award-emoji">❤️</span>
+            <div class="result-award-num" style="color:var(--pink)">8 Anos</div>
+            <div class="result-award-label">de Dedicação e Amor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       BENEFÍCIOS
+  =================================== -->
+  <section id="beneficios" class="section-pad" aria-label="Benefícios do reforço">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="section-label"><i class="fas fa-star"></i> Por que nos escolher?</div>
+        <h2 class="section-title">Benefícios que fazem a <span>diferença real</span></h2>
+        <p class="section-sub">Não é só reforço — é uma transformação completa na relação do seu filho com os estudos.</p>
+      </div>
+      <div class="beneficios-grid">
+
+        <div class="beneficio-card reveal delay-1">
+          <div class="beneficio-num">01</div>
+          <div class="beneficio-icon-wrap" style="background:#dbeafe">📈</div>
+          <div class="beneficio-title">Melhora Rápida nas Notas</div>
+          <p class="beneficio-desc">Em poucas semanas, nossos alunos já apresentam melhora visível no desempenho escolar e nas avaliações da escola.</p>
+        </div>
+
+        <div class="beneficio-card reveal delay-2">
+          <div class="beneficio-num">02</div>
+          <div class="beneficio-icon-wrap" style="background:#d1fae5">💪</div>
+          <div class="beneficio-title">Autoconfiança e Autoestima</div>
+          <p class="beneficio-desc">Trabalhamos a mentalidade do aluno para que ele acredite no próprio potencial e enfrente os desafios com coragem.</p>
+        </div>
+
+        <div class="beneficio-card reveal delay-3">
+          <div class="beneficio-num">03</div>
+          <div class="beneficio-icon-wrap" style="background:#fef3c7">🎯</div>
+          <div class="beneficio-title">Foco e Concentração</div>
+          <p class="beneficio-desc">Desenvolvemos técnicas de foco e organização que ajudam o aluno a estudar de forma mais produtiva e eficiente.</p>
+        </div>
+
+        <div class="beneficio-card reveal delay-1">
+          <div class="beneficio-num">04</div>
+          <div class="beneficio-icon-wrap" style="background:#f3e8ff">🧑‍🤝‍🧑</div>
+          <div class="beneficio-title">Acompanhamento Individual</div>
+          <p class="beneficio-desc">Cada aluno recebe atenção 100% personalizada, sem disputar espaço com turmas cheias e sem ritmo adequado.</p>
+        </div>
+
+        <div class="beneficio-card reveal delay-2">
+          <div class="beneficio-num">05</div>
+          <div class="beneficio-icon-wrap" style="background:#fce7f3">📅</div>
+          <div class="beneficio-title">Rotina Organizada</div>
+          <p class="beneficio-desc">Ajudamos a criar uma rotina de estudos saudável e eficiente que o aluno consegue manter de forma autônoma.</p>
+        </div>
+
+        <div class="beneficio-card reveal delay-3">
+          <div class="beneficio-num">06</div>
+          <div class="beneficio-icon-wrap" style="background:#ecfdf5">👨‍👩‍👧</div>
+          <div class="beneficio-title">Parceria com os Pais</div>
+          <p class="beneficio-desc">Mantemos comunicação constante com a família, compartilhando o progresso e orientando como ajudar em casa.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       DEPOIMENTOS
+  =================================== -->
+  <section id="depoimentos" aria-label="Depoimentos de pais e alunos">
+    <div class="container">
+      <div class="depo-header text-center reveal">
+        <div class="section-label"><i class="fas fa-comments"></i> Depoimentos Reais</div>
+        <h2 class="section-title" style="color:var(--white)">O que as <span style="color:var(--yellow)">famílias dizem</span></h2>
+        <p class="section-sub">Mais de 150 famílias confiam no trabalho da Tia Joseth. Veja o que elas têm a dizer!</p>
+      </div>
+
+      <div class="depo-slider" id="depoSlider">
+
+        <div class="depo-card">
+          <div class="depo-verified">✓ Verificado</div>
+          <div class="depo-quote-icon">"</div>
+          <p class="depo-text">Meu filho melhorou demais depois das aulas com a Tia Joseth! Ele era um aluno que reprovava toda hora, hoje tira notas excelentes. Não tenho palavras para agradecer!</p>
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-author">
+            <div class="depo-avatar">M</div>
+            <div>
+              <div class="depo-author-name">Maria Silva</div>
+              <div class="depo-author-role">Mãe do João, 3º Ano</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depo-card">
+          <div class="depo-verified">✓ Verificado</div>
+          <div class="depo-quote-icon">"</div>
+          <p class="depo-text">A Tia Joseth tem uma paciência incrível e uma forma de explicar que minha filha entendeu pela primeira vez na vida o que era matemática. É uma profissional excepcional!</p>
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-author">
+            <div class="depo-avatar" style="background:linear-gradient(135deg,var(--purple),var(--pink))">A</div>
+            <div>
+              <div class="depo-author-name">Ana Costa</div>
+              <div class="depo-author-role">Mãe da Letícia, 6º Ano</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depo-card">
+          <div class="depo-verified">✓ Verificado</div>
+          <div class="depo-quote-icon">"</div>
+          <p class="depo-text">Em apenas 2 meses meu filho passou de 4 para 8 em matemática. A dedicação e carinho da Tia Joseth são incomparáveis. Recomendo de olhos fechados!</p>
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-author">
+            <div class="depo-avatar" style="background:linear-gradient(135deg,var(--green),var(--teal))">R</div>
+            <div>
+              <div class="depo-author-name">Roberto Nunes</div>
+              <div class="depo-author-role">Pai do Mateus, 8º Ano</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depo-card">
+          <div class="depo-verified">✓ Verificado</div>
+          <div class="depo-quote-icon">"</div>
+          <p class="depo-text">Minha filha tinha medo da escola. Depois das aulas com a Tia Joseth, ela foi a primeira do rankeamento! A transformação foi completa e incrível.</p>
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-author">
+            <div class="depo-avatar" style="background:linear-gradient(135deg,var(--blue),var(--teal))">C</div>
+            <div>
+              <div class="depo-author-name">Carla Mendes</div>
+              <div class="depo-author-role">Mãe da Sofia, 5º Ano</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depo-card">
+          <div class="depo-verified">✓ Verificado</div>
+          <div class="depo-quote-icon">"</div>
+          <p class="depo-text">Excelente profissional! Muito comprometida, pontual e com uma metodologia diferenciada. Meu filho ama as aulas e sempre chega animado para estudar.</p>
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-author">
+            <div class="depo-avatar" style="background:linear-gradient(135deg,var(--orange),var(--red))">P</div>
+            <div>
+              <div class="depo-author-name">Paulo Ferreira</div>
+              <div class="depo-author-role">Pai do Gabriel, 7º Ano</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depo-card">
+          <div class="depo-verified">✓ Verificado</div>
+          <div class="depo-quote-icon">"</div>
+          <p class="depo-text">Vale cada centavo investido! A Tia Joseth é mais que professora, é uma mentora. Minha filha desenvolveu autonomia e gosto pelo estudo. Resultado real!</p>
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-author">
+            <div class="depo-avatar" style="background:linear-gradient(135deg,var(--yellow-dark),var(--orange))">F</div>
+            <div>
+              <div class="depo-author-name">Fernanda Alves</div>
+              <div class="depo-author-role">Mãe da Isabela, 9º Ano</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="depo-nav">
+        <button class="depo-btn" id="depoLeft" aria-label="Depoimento anterior"><i class="fas fa-chevron-left"></i></button>
+        <div class="depo-dots" id="depoDots">
+          <div class="depo-dot active"></div>
+          <div class="depo-dot"></div>
+          <div class="depo-dot"></div>
+          <div class="depo-dot"></div>
+          <div class="depo-dot"></div>
+          <div class="depo-dot"></div>
+        </div>
+        <button class="depo-btn" id="depoRight" aria-label="Próximo depoimento"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       PLANOS E VALORES
+  =================================== -->
+  <section id="planos" class="section-pad" aria-label="Planos e valores">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="section-label"><i class="fas fa-tags"></i> Planos e Investimento</div>
+        <h2 class="section-title">Planos <span>acessíveis para todos</span></h2>
+        <p class="section-sub">Invista no futuro do seu filho. Escolha o plano que melhor se encaixa na rotina da sua família.</p>
+      </div>
+
+      <div class="planos-grid">
+
+        <div class="plano-card reveal delay-1">
+          <span class="plano-icon">✨</span>
+          <div class="plano-name">Aula Avulsa</div>
+          <div class="plano-price">Consulte<span> valor</span></div>
+          <div class="plano-period">Por aula unitária</div>
+          <ul class="plano-features">
+            <li><i class="fas fa-check-circle"></i> 1 aula de 1h30</li>
+            <li><i class="fas fa-check-circle"></i> Todas as matérias</li>
+            <li><i class="fas fa-check-circle"></i> Atendimento individual</li>
+            <li><i class="fas fa-check-circle"></i> Material incluído</li>
+            <li class="no"><i class="fas fa-times-circle"></i> Relatório semanal</li>
+            <li class="no"><i class="fas fa-times-circle"></i> Suporte WhatsApp</li>
+          </ul>
+          <a href="https://wa.me/5500000000000?text=Quero%20saber%20sobre%20a%20Aula%20Avulsa!" target="_blank" class="btn-plano">
+            Saber Preço
+          </a>
+        </div>
+
+        <div class="plano-card reveal delay-2">
+          <span class="plano-icon">📅</span>
+          <div class="plano-name">Plano Semanal</div>
+          <div class="plano-price">Consulte<span> valor</span></div>
+          <div class="plano-period">2 aulas por semana</div>
+          <ul class="plano-features">
+            <li><i class="fas fa-check-circle"></i> 2 aulas semanais</li>
+            <li><i class="fas fa-check-circle"></i> Todas as matérias</li>
+            <li><i class="fas fa-check-circle"></i> Atendimento individual</li>
+            <li><i class="fas fa-check-circle"></i> Material incluído</li>
+            <li><i class="fas fa-check-circle"></i> Relatório quinzenal</li>
+            <li class="no"><i class="fas fa-times-circle"></i> Suporte WhatsApp</li>
+          </ul>
+          <a href="https://wa.me/5500000000000?text=Quero%20saber%20sobre%20o%20Plano%20Semanal!" target="_blank" class="btn-plano">
+            Saber Preço
+          </a>
+        </div>
+
+        <div class="plano-card featured reveal delay-3">
+          <div class="plano-badge">⭐ Melhor Escolha</div>
+          <span class="plano-icon">🏆</span>
+          <div class="plano-name">Plano Mensal</div>
+          <div class="plano-price">Consulte<span> valor</span></div>
+          <div class="plano-period">4 aulas por semana</div>
+          <ul class="plano-features">
+            <li><i class="fas fa-check-circle"></i> 4 aulas semanais</li>
+            <li><i class="fas fa-check-circle"></i> Todas as matérias</li>
+            <li><i class="fas fa-check-circle"></i> Atendimento individual</li>
+            <li><i class="fas fa-check-circle"></i> Material exclusivo</li>
+            <li><i class="fas fa-check-circle"></i> Relatório semanal</li>
+            <li><i class="fas fa-check-circle"></i> Suporte WhatsApp</li>
+          </ul>
+          <a href="https://wa.me/5500000000000?text=Quero%20saber%20sobre%20o%20Plano%20Mensal!" target="_blank" class="btn-plano featured-btn">
+            🚀 Quero Este Plano!
+          </a>
+        </div>
+
+        <div class="plano-card reveal delay-4">
+          <span class="plano-icon">💎</span>
+          <div class="plano-name">VIP Premium</div>
+          <div class="plano-price">Consulte<span> valor</span></div>
+          <div class="plano-period">Acompanhamento completo</div>
+          <ul class="plano-features">
+            <li><i class="fas fa-check-circle"></i> Aulas ilimitadas</li>
+            <li><i class="fas fa-check-circle"></i> Todas as matérias</li>
+            <li><i class="fas fa-check-circle"></i> Atendimento exclusivo</li>
+            <li><i class="fas fa-check-circle"></i> Material premium</li>
+            <li><i class="fas fa-check-circle"></i> Relatório semanal detalhado</li>
+            <li><i class="fas fa-check-circle"></i> Suporte 24h WhatsApp</li>
+          </ul>
+          <a href="https://wa.me/5500000000000?text=Quero%20saber%20sobre%20o%20Plano%20VIP%20Premium!" target="_blank" class="btn-plano">
+            Falar com Tia Joseth
+          </a>
+        </div>
+
+      </div>
+
+      <div class="urgency-msg reveal">
+        <div class="urgency-chip">
+          <i class="fas fa-fire"></i>
+          🔥 Atenção: Restam apenas <strong>5 vagas</strong> disponíveis para este mês!
+          <i class="fas fa-fire"></i>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================
+       FAQ
+  =================================== -->
+  <section id="faq" class="section-pad" aria-label="Perguntas frequentes">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="section-label"><i class="fas fa-question-circle"></i> Tire suas dúvidas</div>
+        <h2 class="section-title">Perguntas <span>frequentes</span></h2>
+        <p class="section-sub">Respondemos as principais dúvidas das famílias. Não encontrou a resposta? Fale conosco no WhatsApp!</p>
+      </div>
+
+      <div class="faq-grid">
+
+        <div class="faq-item reveal delay-1">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Como funcionam as aulas de reforço?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            As aulas são 100% individuais, com duração de 1h30 cada. A Tia Joseth elabora um diagnóstico inicial para identificar as dificuldades do aluno e, a partir daí, cria um plano de estudo personalizado. As aulas são dinâmicas, interativas e adaptadas ao ritmo e estilo de cada criança.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-2">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">As aulas são presenciais ou online?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            Oferecemos as duas modalidades! As aulas presenciais acontecem em local combinado, e as aulas online são realizadas via videochamada com todos os recursos necessários para um ensino de qualidade. Você escolhe o que funciona melhor para a sua família.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-1">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Quais matérias são ensinadas?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            Ensinamos todas as disciplinas do currículo escolar: Matemática, Português, Ciências, História, Geografia, Inglês, Redação e Interpretação de Texto. O atendimento abrange do 1º ao 9º ano do Ensino Fundamental.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-2">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Como faço para agendar uma aula?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            É muito simples! Basta entrar em contato pelo WhatsApp, preencher o formulário de contato no site ou clicar em "Agendar Aula Experimental". Oferecemos uma aula experimental gratuita para você conhecer nossa metodologia antes de fechar qualquer plano.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-1">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Tem acompanhamento escolar com a escola?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            Sim! Além das aulas de reforço, a Tia Joseth acompanha o calendário escolar do aluno, auxilia na preparação para provas, trabalhos e avaliações da escola. Também mantemos comunicação com os pais através de relatórios periódicos de progresso.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-2">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">As aulas são realmente individuais?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            Sim, totalmente individuais! Cada aluno tem atenção exclusiva da Tia Joseth durante toda a aula. Não trabalhamos com turmas ou grupos para garantir que o ritmo, o estilo de aprendizagem e as necessidades específicas de cada criança sejam respeitados.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-1">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Em quanto tempo vejo resultados?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            A maioria dos alunos começa a apresentar melhoras visíveis já nas primeiras 3 a 4 semanas de aulas. Claro que o ritmo varia de criança para criança, mas com consistência e dedicação, os resultados são garantidos. Nosso índice de aprovação chega a 98%!
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-2">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">O que acontece se meu filho faltar a uma aula?</span>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            Garantimos a reposição de aulas! Caso haja um imprevisto, é só nos avisar com antecedência pelo WhatsApp e agendaremos outra data conveniente para todos. A sua tranquilidade e a do seu filho são nossa prioridade.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       CTA BANNER
+  =================================== -->
+  <section id="cta-banner" aria-label="Chamada para ação">
+    <div class="cta-banner-shapes">
+      <span class="cta-shape cta-shape-1">📚</span>
+      <span class="cta-shape cta-shape-2">🎓</span>
+      <span class="cta-shape cta-shape-3">⭐</span>
+    </div>
+    <div class="container cta-banner-inner">
+      <div class="reveal">
+        <h2 class="cta-banner-title">🎯 Garanta agora a vaga do seu filho!</h2>
+        <p class="cta-banner-sub">Últimas vagas disponíveis! Não deixe seu filho ficar para trás. Uma aula experimental gratuita te espera.</p>
+        <div class="cta-banner-btns">
+          <a href="#contato" class="btn-cta-main">
+            <i class="fas fa-calendar-check"></i> Agendar Aula Gratuita
+          </a>
+          <a href="https://wa.me/5500000000000?text=Olá%20Tia%20Joseth!%20Quero%20garantir%20a%20vaga%20do%20meu%20filho!" 
+             target="_blank" class="btn-cta-wpp">
+            <i class="fab fa-whatsapp" style="color:var(--green)"></i> Falar no WhatsApp Agora
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       CONTATO
+  =================================== -->
+  <section id="contato" class="section-pad" aria-label="Contato e formulário">
+    <div class="container">
+      <div class="text-center reveal" style="margin-bottom:3rem">
+        <div class="section-label"><i class="fas fa-envelope"></i> Fale Conosco</div>
+        <h2 class="section-title">Entre em <span>contato agora!</span></h2>
+        <p class="section-sub">Estamos prontos para atender você e garantir o melhor para o seu filho. Resposta rápida garantida!</p>
+      </div>
+
+      <div class="contato-grid">
+        <!-- Info -->
+        <div class="reveal-left">
+          <div class="contato-info-title">Vamos conversar! 💬</div>
+          <p class="contato-desc">
+            Entre em contato pelo canal que preferir. Respondemos rapidamente e com todo carinho para tirar suas dúvidas e agendar a aula experimental gratuita.
+          </p>
+          <div class="contato-items">
+            <div class="contato-item">
+              <div class="contato-item-icon"><i class="fab fa-whatsapp"></i></div>
+              <div>
+                <div class="contato-item-label">WhatsApp (Preferencial)</div>
+                <div class="contato-item-value">(00) 00000-0000</div>
+              </div>
+            </div>
+            <div class="contato-item">
+              <div class="contato-item-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contato-item-label">E-mail</div>
+                <div class="contato-item-value">tiajoseth@email.com</div>
+              </div>
+            </div>
+            <div class="contato-item">
+              <div class="contato-item-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="contato-item-label">Horário de Atendimento</div>
+                <div class="contato-item-value">Seg–Sex: 8h às 19h · Sáb: 8h às 13h</div>
+              </div>
+            </div>
+            <div class="contato-item">
+              <div class="contato-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="contato-item-label">Localização</div>
+                <div class="contato-item-value">Atendimento presencial e online</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-family:var(--font-sub);font-weight:700;font-size:.9rem;color:var(--gray-600);margin-bottom:1rem">
+            Siga nas redes sociais:
+          </p>
+          <div class="social-row">
+            <a href="#" class="social-btn social-instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn social-facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn social-youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn social-tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/5500000000000" target="_blank" class="social-btn social-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal-right">
+          <div class="contact-form">
+            <div class="contact-form-title">📬 Envie uma mensagem</div>
+            <div id="formWrap">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="nome">Nome dos pais</label>
+                  <input type="text" id="nome" class="form-control" placeholder="Seu nome completo" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="filhoNome">Nome do filho(a)</label>
+                  <input type="text" id="filhoNome" class="form-control" placeholder="Nome da criança" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="telefone">WhatsApp / Telefone</label>
+                  <input type="tel" id="telefone" class="form-control" placeholder="(00) 00000-0000" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="serie">Série / Ano escolar</label>
+                  <select id="serie" class="form-control">
+                    <option value="">Selecione...</option>
+                    <option>1º Ano</option>
+                    <option>2º Ano</option>
+                    <option>3º Ano</option>
+                    <option>4º Ano</option>
+                    <option>5º Ano</option>
+                    <option>6º Ano</option>
+                    <option>7º Ano</option>
+                    <option>8º Ano</option>
+                    <option>9º Ano</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dificuldade">Principal dificuldade do seu filho</label>
+                <input type="text" id="dificuldade" class="form-control" placeholder="Ex: Matemática, Leitura, Concentração..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mensagem">Mensagem</label>
+                <textarea id="mensagem" class="form-control" placeholder="Conte mais sobre o que você precisa..."></textarea>
+              </div>
+              <button class="btn-form-submit" onclick="submitForm()" type="button">
+                <i class="fas fa-paper-plane"></i> Enviar Mensagem
+              </button>
+            </div>
+            <div class="form-success" id="formSuccess">
+              <span class="emoji">🎉</span>
+              <div class="form-success-title">Mensagem enviada!</div>
+              <p style="font-family:var(--font-sub);color:var(--gray-600);font-size:.95rem">
+                Recebemos seu contato! A Tia Joseth retornará em breve pelo WhatsApp. Aguarde!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================
+       FOOTER
+  =================================== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div>
+          <div class="footer-logo-wrap">
+            <div class="footer-logo-icon">📚</div>
+            <div class="footer-logo-text">Tia Joseth<br><span>Reforço Escolar</span></div>
+          </div>
+          <p class="footer-desc">
+            Educação de qualidade com carinho, dedicação e resultados reais. 
+            Transformando o futuro das crianças do 1º ao 9º ano com amor e metodologia comprovada.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/5500000000000" target="_blank" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <!-- Links rápidos -->
+        <div>
+          <div class="footer-col-title">Links Rápidos</div>
+          <ul class="footer-links">
+            <li><a href="#sobre">Sobre a Tia Joseth</a></li>
+            <li><a href="#series">Séries (1º ao 9º)</a></li>
+            <li><a href="#disciplinas">Disciplinas</a></li>
+            <li><a href="#metodologia">Metodologia</a></li>
+            <li><a href="#beneficios">Benefícios</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+          </ul>
+        </div>
+        <!-- Mais links -->
+        <div>
+          <div class="footer-col-title">Informações</div>
+          <ul class="footer-links">
+            <li><a href="#planos">Planos e Valores</a></li>
+            <li><a href="#faq">Perguntas Frequentes</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="#hero">Aula Experimental</a></li>
+          </ul>
+        </div>
+        <!-- Contato -->
+        <div>
+          <div class="footer-col-title">Contato Direto</div>
+          <div class="footer-contact-item"><i class="fab fa-whatsapp"></i> (00) 00000-0000</div>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i> tiajoseth@email.com</div>
+          <div class="footer-contact-item"><i class="fas fa-clock"></i> Seg–Sex: 8h–19h</div>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Presencial e Online</div>
+          <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20agendar%20uma%20aula%20experimental!" 
+             target="_blank" 
+             style="display:inline-flex;align-items:center;gap:.5rem;background:var(--green);color:#fff;padding:.7rem 1.2rem;border-radius:var(--radius-pill);font-family:var(--font-sub);font-weight:800;font-size:.88rem;text-decoration:none;margin-top:1rem;transition:all .2s"
+             onmouseover="this.style.background='#059669'"
+             onmouseout="this.style.background='var(--green)'">
+            <i class="fab fa-whatsapp"></i> Falar Agora
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          © 2024 Reforço Escolar da Tia Joseth. Todos os direitos reservados.
+        </div>
+        <div class="footer-slogan">
+          "Educando com amor, transformando vidas!" 📚❤️
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================
+       FLOATING WHATSAPP
+  =================================== -->
+  <div class="wpp-float">
+    <div class="wpp-float-tooltip">💬 Fale com a Tia Joseth!</div>
+    <a href="https://wa.me/5500000000000?text=Olá%20Tia%20Joseth!%20Quero%20saber%20mais%20sobre%20o%20reforço!" 
+       target="_blank" class="wpp-float-btn" aria-label="Falar no WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg">Mensagem enviada com sucesso!</span>
+  </div>
+
+  <!-- ===================================
+       JAVASCRIPT
+  =================================== -->
+  <script>
+    /* ==========================================
+       LOADING SCREEN
+    ========================================== */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loading-screen').classList.add('hidden');
+      }, 2200);
+    });
+
+    /* ==========================================
+       DARK MODE TOGGLE
+    ========================================== */
+    const darkToggle = document.getElementById('darkToggle');
+    const htmlEl = document.documentElement;
+    let isDark = localStorage.getItem('theme') === 'dark';
+
+    function applyTheme() {
+      if (isDark) {
+        htmlEl.setAttribute('data-theme', 'dark');
+        darkToggle.textContent = '☀️';
+      } else {
+        htmlEl.removeAttribute('data-theme');
+        darkToggle.textContent = '🌙';
+      }
+    }
+    applyTheme();
+
+    darkToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      applyTheme();
+    });
+
+    /* ==========================================
+       HAMBURGER / MOBILE NAV
+    ========================================== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    /* ==========================================
+       NAVBAR SCROLL EFFECT
+    ========================================== */
+    const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scroll-progress');
+    const backTop = document.getElementById('backTop');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const docH = document.body.scrollHeight - window.innerHeight;
+      const pct = (scrollY / docH) * 100;
+
+      navbar.classList.toggle('scrolled', scrollY > 50);
+      scrollProgress.style.width = pct + '%';
+      backTop.classList.toggle('visible', scrollY > 400);
+    });
+
+    /* ==========================================
+       SMOOTH SCROLL FOR ALL ANCHOR LINKS
+    ========================================== */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* ==========================================
+       SCROLL REVEAL
+    ========================================== */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ==========================================
+       COUNTER ANIMATION
+    ========================================== */
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.done) {
+          e.target.dataset.done = '1';
+          animateCounter(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const duration = 2000;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current) + (el.dataset.suffix || '');
+      }, 16);
+    }
+
+    /* ==========================================
+       PROGRESS BARS ANIMATION
+    ========================================== */
+    const progressBars = document.querySelectorAll('.progress-bar[data-width]');
+    const progressObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.done) {
+          e.target.dataset.done = '1';
+          e.target.style.width = e.target.dataset.width + '%';
+        }
+      });
+    }, { threshold: 0.3 });
+    progressBars.forEach(b => progressObserver.observe(b));
+
+    /* ==========================================
+       TYPING EFFECT
+    ========================================== */
+    const typingPhrases = [
+      'aprender de verdade!',
+      'ter sucesso na escola!',
+      'conquistar boas notas!',
+      'ganhar confiança!',
+      'ir além dos limites!'
+    ];
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typingTarget');
+
+    function typeEffect() {
+      const phrase = typingPhrases[phraseIdx];
+      if (isDeleting) {
+        charIdx--;
+        typingEl.textContent = phrase.slice(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % typingPhrases.length;
+          setTimeout(typeEffect, 500);
+          return;
+        }
+        setTimeout(typeEffect, 50);
+      } else {
+        charIdx++;
+        typingEl.textContent = phrase.slice(0, charIdx);
+        if (charIdx === phrase.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, 2500);
+          return;
+        }
+        setTimeout(typeEffect, 80);
+      }
+    }
+    setTimeout(typeEffect, 3000);
+
+    /* ==========================================
+       MODALS — SÉRIES
+    ========================================== */
+    function openModal(id) {
+      const overlay = document.getElementById('modal-' + id);
+      if (overlay) {
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(id) {
+      const overlay = document.getElementById('modal-' + id);
+      if (overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Close modal clicking outside
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // Close modal with ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.open').forEach(o => {
+          o.classList.remove('open');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* ==========================================
+       DISC MODAL (simple alert fallback)
+    ========================================== */
+    const discInfo = {
+      mat: { title: 'Matemática', content: 'Do básico ao avançado: operações fundamentais, frações, decimais, geometria, álgebra, equações e resolução de problemas contextualizados. Metodologia visual e prática para facilitar a compreensão.' },
+      port: { title: 'Português', content: 'Leitura, interpretação, produção textual, gramática normativa e descritiva, ortografia e análise sintática. Desenvolvemos a comunicação oral e escrita de forma completa.' },
+      cie: { title: 'Ciências', content: 'Biologia, física e química de forma integrada e contextualizada. Experimentos práticos, mapas conceituais e exemplos do cotidiano para facilitar a compreensão dos fenômenos naturais.' },
+      hist: { title: 'História', content: 'História do Brasil e mundial com linhas do tempo, mapas históricos e contextualização com o presente. Desenvolvemos o pensamento histórico crítico do aluno.' },
+      geo: { title: 'Geografia', content: 'Cartografia, espaço geográfico brasileiro e mundial, meio ambiente, globalização e questões climáticas. Usamos mapas, gráficos e recursos visuais interativos.' },
+      ing: { title: 'Inglês', content: 'Gramática inglesa, vocabulário temático, leitura e interpretação de textos em inglês, conversação básica e avançada. Método comunicativo que torna o aprendizado natural e eficiente.' },
+      red: { title: 'Redação', content: 'Produção de texto dissertativo-argumentativo, narrativo e descritivo. Técnicas de coesão, coerência, argumentação e estruturação textual. Preparação para SAEB, vestibulares e ENEM.' },
+      int: { title: 'Interpretação de Texto', content: 'Estratégias de leitura ativa, identificação de ideias principais, inferências e análise crítica de diferentes gêneros textuais: informativos, literários, científicos e argumentativos.' }
+    };
+
+    function openDiscModal(key) {
+      const info = discInfo[key];
+      if (info) showToast('📚 ' + info.title + ': ' + info.content.slice(0, 60) + '...');
+    }
+
+    /* ==========================================
+       FAQ ACCORDION
+    ========================================== */
+    function toggleFaq(questionEl) {
+      const item = questionEl.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    /* ==========================================
+       TESTIMONIAL SLIDER
+    ========================================== */
+    const slider = document.getElementById('depoSlider');
+    const dots = document.querySelectorAll('.depo-dot');
+    let currentDot = 0;
+
+    function updateDots(idx) {
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      currentDot = idx;
+    }
+
+    document.getElementById('depoRight').addEventListener('click', () => {
+      const cardW = slider.querySelector('.depo-card').offsetWidth + 24;
+      slider.scrollBy({ left: cardW, behavior: 'smooth' });
+      const next = (currentDot + 1) % dots.length;
+      updateDots(next);
+    });
+
+    document.getElementById('depoLeft').addEventListener('click', () => {
+      const cardW = slider.querySelector('.depo-card').offsetWidth + 24;
+      slider.scrollBy({ left: -cardW, behavior: 'smooth' });
+      const prev = (currentDot - 1 + dots.length) % dots.length;
+      updateDots(prev);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        const cardW = slider.querySelector('.depo-card').offsetWidth + 24;
+        slider.scrollTo({ left: cardW * i, behavior: 'smooth' });
+        updateDots(i);
+      });
+    });
+
+    // Auto slide every 4s
+    setInterval(() => {
+      const next = (currentDot + 1) % dots.length;
+      const cardW = slider.querySelector('.depo-card').offsetWidth + 24;
+      slider.scrollTo({ left: cardW * next, behavior: 'smooth' });
+      updateDots(next);
+    }, 4500);
+
+    // Drag to scroll
+    let isDown = false, startX, scrollLeft;
+    slider.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - slider.offsetLeft; scrollLeft = slider.scrollLeft; });
+    slider.addEventListener('mouseleave', () => isDown = false);
+    slider.addEventListener('mouseup', () => isDown = false);
+    slider.addEventListener('mousemove', e => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      slider.scrollLeft = scrollLeft - (x - startX) * 1.5;
+    });
+
+    /* ==========================================
+       FORM SUBMIT
+    ========================================== */
+    function submitForm() {
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const serie = document.getElementById('serie').value;
+
+      if (!nome || !telefone || !serie) {
+        showToast('⚠️ Por favor, preencha nome, telefone e série!', 'warn');
+        return;
+      }
+
+      document.getElementById('formWrap').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+      showToast('🎉 Mensagem enviada! Aguarde o retorno da Tia Joseth.');
+    }
+
+    /* ==========================================
+       TOAST NOTIFICATION
+    ========================================== */
+    function showToast(msg, type) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    /* ==========================================
+       URGENCY NOTIFICATION — random visitor alert
+    ========================================== */
+    const visitors = ['João de São Paulo', 'Maria de Salvador', 'Pedro de Fortaleza', 'Ana de Recife', 'Carlos de BH'];
+    let visitorIdx = 0;
+
+    function showVisitorAlert() {
+      const v = visitors[visitorIdx % visitors.length];
+      visitorIdx++;
+      showToast('👤 ' + v + ' acabou de entrar em contato!');
+    }
+
+    setTimeout(() => showVisitorAlert(), 5000);
+    setInterval(() => showVisitorAlert(), 18000);
+
+    /* ==========================================
+       ACTIVE NAV LINK ON SCROLL
+    ========================================== */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = '';
+            a.style.background = '';
+            if (a.getAttribute('href') === '#' + e.target.id) {
+              a.style.color = 'var(--blue)';
+              a.style.background = 'var(--blue-pale)';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+
+    /* ==========================================
+       PERFORMANCE: lazy load images / defer
+    ========================================== */
+    if ('loading' in HTMLImageElement.prototype) {
+      document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        img.src = img.dataset.src;
+      });
+    }
+  </script>
+</body>
+</html>
